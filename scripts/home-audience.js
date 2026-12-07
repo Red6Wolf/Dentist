@@ -2,7 +2,17 @@
 const audienceRows = [...document.querySelectorAll('#services .service-list > .service-row')];
 const featureSlides = [...document.querySelectorAll('.feature-slide')];
 const adultRows = audienceRows.map(row => ({ href: row.getAttribute('href'), title: row.querySelector('h3').textContent, description: row.querySelector('p').textContent }));
-const adultSlides = featureSlides.map(slide => ({ href: slide.getAttribute('href'), title: slide.querySelector('h3').textContent, description: slide.querySelector('.feature-description').textContent, image: slide.querySelector('img').getAttribute('src') }));
+const adultSlides = featureSlides.map(slide => {
+    const image = slide.querySelector('img');
+    return {
+        href: slide.getAttribute('href'),
+        title: slide.querySelector('h3').textContent,
+        description: slide.querySelector('.feature-description').textContent,
+        image: image.getAttribute('src'),
+        width: Number(image.getAttribute('width')),
+        height: Number(image.getAttribute('height'))
+    };
+});
 const adultReviews = document.querySelector('.review-quotes').innerHTML;
 const adultPrices = document.querySelector('#prices tbody').innerHTML;
 const childRows = [
@@ -15,7 +25,7 @@ const childSlides = [
     { ...childRows[0], image: 'assets/clinic/gallery-13.webp' },
     { ...childRows[1], image: 'assets/clinic/gallery-04.webp' },
     { ...childRows[2], image: 'assets/clinic/gallery-09.webp' },
-    { title: 'Родителям перед визитом', description: 'Какие документы взять и о чём спросить при записи', href: 'pages/first-visit.html#children', image: 'assets/clinic/gallery-13.webp' }
+    { title: 'Родителям перед визитом', description: 'Какие документы взять и о чём спросить при записи', href: 'pages/first-visit.html#children', image: 'assets/clinic/gallery-03.webp' }
 ];
 const variants = [
     ['#services h2', 'Что нужно вашему ребёнку?'],
@@ -58,7 +68,10 @@ window.updateHomeAudience = audience => {
         slide.href = content.href;
         slide.querySelector('h3').textContent = content.title;
         slide.querySelector('.feature-description').textContent = content.description;
-        slide.querySelector('img').src = content.image;
+        const image = slide.querySelector('img');
+        image.width = child ? 960 : content.width;
+        image.height = child ? 640 : content.height;
+        image.src = content.image;
         slide.querySelector('.feature-open').firstChild.textContent = 'Подробнее ';
     });
     document.querySelector('[data-parent-guide]').hidden = !child;

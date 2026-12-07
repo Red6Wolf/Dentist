@@ -82,6 +82,7 @@ def legacy_page(page):
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Цены — Апельсин</title>
+    <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://stomatologiya-apelsin.ru/pages/prices.html" />
     <script src="../scripts/price-redirect.js" defer></script>
   </head>

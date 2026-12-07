@@ -465,6 +465,10 @@ html:has([data-service-detail]) {
     letter-spacing: normal;
 }
 
+.nav-time-range {
+    white-space: nowrap;
+}
+
 /* Реквизиты и ограничения всегда находятся в одном и том же месте. */
 .footer-legal {
     display: grid;

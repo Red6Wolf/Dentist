@@ -84,7 +84,7 @@ def callback_form():
     </div>
     <div class="callback-field">
       <label for="callback-phone">Номер телефона</label>
-      <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+7 (___) ___-__-__" required aria-describedby="callback-phone-error" />
+      <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="Например, +7 999 123-45-67" required aria-describedby="callback-phone-error" />
       <p class="field-error" id="callback-phone-error" hidden></p>
     </div>
     <div class="callback-consent">
