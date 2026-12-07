@@ -345,29 +345,6 @@ body {
     border-radius: var(--radius-card);
 }
 
-.feature-caption {
-    right: 18px;
-    bottom: 18px;
-    left: 18px;
-    width: calc(100% - 36px);
-    padding: var(--space-3);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-small);
-    background: var(--cream);
-    color: var(--ink);
-}
-
-.feature-title {
-    font-size: clamp(27px, 2.7vw, 38px);
-    line-height: 1.15;
-}
-
-.feature-description,
-.feature-open {
-    color: var(--muted);
-    font-size: 15px;
-}
-
 .location-feature {
     padding: var(--space-7) clamp(28px, 5vw, 92px);
     background: var(--sand);
@@ -1315,6 +1292,16 @@ body {
 
     .contact-section .map-card {
         min-height: 310px;
+    }
+
+    .contact-section .contact-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .contact-section .contact-actions > a {
+        align-self: stretch;
     }
 }
 

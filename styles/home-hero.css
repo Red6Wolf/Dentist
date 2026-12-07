@@ -1,27 +1,28 @@
 /* Прямая текстовая панель с небольшим нижним скруглением и фоновым апельсином. */
 .hero.hero--family {
-    padding: 103px 0 0;
+    padding: 94px var(--home-gutter) 18px;
     font-family: 'Manrope', var(--sans);
 }
 .hero--family .family-hero-grid {
     position: relative;
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: end;
+    align-items: start;
     isolation: isolate;
-    width: 94vw;
-    height: clamp(600px, 45vw, 680px);
-    min-height: 620px;
-    margin: 0 auto;
-    border-radius: 30px;
+    min-height: clamp(540px, 45vw, 650px);
+    padding-bottom: 32px;
+    border-radius: 20px;
     overflow: hidden;
     background: var(--cream);
 }
 .hero--family .family-hero-image {
     position: absolute;
-    inset: 12px;
+    inset: 0;
     z-index: 0;
     display: block;
-    width: calc(100% - 24px);
-    height: calc(100% - 24px);
+    width: 100%;
+    height: 100%;
     margin: 0;
     border-radius: 20px;
     overflow: hidden;
@@ -39,15 +40,15 @@
     object-position: left center;
 }
 .hero--family .hero-family-copy {
-    position: absolute;
-    right: 12px;
-    top: 12px;
+    position: relative;
+    grid-area: auto;
+    align-self: start;
     z-index: 1;
     display: block;
     width: 48%;
     max-width: 700px;
     margin: 0;
-    padding: 32px clamp(24px, 2.4vw, 36px) 32px clamp(28px, 3.2vw, 48px);
+    padding: 28px clamp(20px, 2.4vw, 36px) 24px clamp(24px, 3.2vw, 46px);
     border-radius: 0 0 0 32px;
     background: var(--cream);
     box-sizing: border-box;
@@ -77,7 +78,7 @@
     display: inline-flex;
     gap: 4px;
     padding: 4px;
-    margin: 16px 0 0;
+    margin: 14px 0 0;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--surface-raised);
@@ -97,14 +98,12 @@
     background: #ffe3bd;
 }
 .hero--family .hero-family-copy h1 {
-    min-height: 0;
-    max-width: none;
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     color: var(--ink);
-    font: 650 clamp(40px, 4.1vw, 59px)/1.08 var(--display);
+    font: 650 clamp(34px, 3.9vw, 58px)/1.08 var(--display);
     letter-spacing: -.025em;
-    overflow-wrap: normal;
-    text-wrap: initial;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 .hero--family h1 span {
     display: inline;
@@ -117,11 +116,10 @@
     font: 400 16px/1.6 'Manrope', var(--sans);
 }
 .hero--family .hero-primary-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 20px;
-    margin-top: 24px;
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    margin-top: 18px;
 }
 .hero--family .hero-consultation {
     display: inline-flex;
@@ -171,7 +169,7 @@
     gap: 0 12px;
     width: fit-content;
     min-height: 44px;
-    margin-top: 6px;
+    margin-top: 0;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.5;
@@ -208,9 +206,14 @@
         width: 46%;
     }
 }
-@media (max-width: 1180px) and (min-width: 761px) {
+@media (min-width: 651px) {
+    .hero.hero--family .nav {
+        padding-inline: var(--home-gutter);
+    }
+}
+@media (max-width: 1180px) {
     .hero.hero--family {
-        padding-top: 142px;
+        padding-top: 134px;
     }
 }
 @media (max-width: 1100px) and (min-width: 761px) {
@@ -218,15 +221,11 @@
         object-position: 45% center;
     }
     .hero--family .family-hero-grid {
-        min-height: 560px;
-        height: 590px;
+        min-height: 530px;
     }
     .hero--family .hero-family-copy {
-        width: 50%;
+        width: 51%;
         padding: 24px;
-    }
-    .hero--family .hero-family-copy h1 {
-        font-size: clamp(34px, 4.1vw, 45px);
     }
     .hero--family .hero-family-copy .hero-description {
         font-size: 15px;
@@ -236,41 +235,31 @@
     }
 }
 @media (max-width: 760px) {
-    .hero.hero--family {
-        padding-top: 79px;
-    }
     .hero--family .family-hero-grid {
         display: flex;
         flex-direction: column;
-        width: calc(100vw - 24px);
-        height: auto;
         min-height: 0;
-        padding: 16px 12px 12px;
-        box-sizing: border-box;
-        border-radius: 22px;
-        overflow: hidden;
+        padding: 0;
+        border-radius: 0;
     }
     .hero--family .family-hero-image {
         position: static;
         order: 1;
         width: 100%;
         height: auto;
-        margin-top: 24px;
+        margin-top: 12px;
         border-radius: 14px;
         overflow: hidden;
     }
     .hero--family .family-hero-image img,
     .hero--family[data-audience="child"] .family-hero-image img {
         position: static;
-        height: auto;
-        aspect-ratio: 1.5;
+        height: clamp(180px, 52vw, 350px);
         object-fit: cover;
         object-position: left center;
     }
     .hero--family .hero-family-copy {
         position: relative;
-        top: auto;
-        right: auto;
         order: 0;
         display: block;
         width: 100%;
@@ -289,22 +278,32 @@
         padding-inline: 24px;
     }
     .hero--family .hero-family-copy h1 {
-        font-size: clamp(34px, 7.3vw, 54px);
-        line-height: 1.15;
-        margin-top: 0;
+        font-size: clamp(30px, 6.6vw, 48px);
+        line-height: 1.1;
+        margin-bottom: 12px;
     }
     .hero--family .hero-family-copy .hero-description {
         max-width: 540px;
         font-size: 16px;
     }
     .hero--family .hero-primary-actions {
-        margin-top: 22px;
-        gap: 8px 16px;
+        margin-top: 14px;
     }
     .hero--family .hero-consultation {
-        width: 100%;
         gap: 14px;
+        min-height: 50px;
+        padding-block: 12px;
         padding-inline: 16px;
+    }
+}
+@media (max-width: 650px) {
+    .hero.hero--family {
+        padding-top: 90px;
+    }
+}
+@media (max-width: 480px) {
+    .hero--family .hero-consultation {
+        width: 100%;
     }
 }
 @media (max-width: 400px) {
@@ -313,7 +312,7 @@
         background-size: 280px 280px;
     }
     .hero--family .hero-family-copy h1 {
-        font-size: clamp(28px, 8.7vw, 34px);
+        font-size: clamp(28px, 8.2vw, 33px);
     }
     .hero--family .hero-family-copy .hero-description {
         font-size: 15px;

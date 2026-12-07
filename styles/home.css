@@ -1,3 +1,26 @@
+/* Общие края и ритм разделов главной. */
+.home-page {
+    --home-gutter: clamp(32px, 5vw, 92px);
+    --home-panel-space: clamp(36px, 4.5vw, 72px);
+}
+
+.home-main > :is(.section, .price-section, .reviews, .team, .location-feature, .home-contact) {
+    padding: var(--home-panel-space) var(--home-gutter);
+}
+
+.home-main :is(.section-head, .price-intro, .reviews-top, .teamhead, .loc-copy, .contact-primary) h2 {
+    margin: 0;
+    font: 650 clamp(30px, 3.8vw, 54px)/1.1 var(--display);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+
+.home-main .section-head {
+    align-items: center;
+    gap: 12px 24px;
+    margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+
 /* Слайдер направлений на главной. */
 
 .feature-slider {
@@ -21,8 +44,10 @@
 .feature-slide {
     position: relative;
     grid-area: 1 / 1;
-    display: block;
-    min-height: 470px;
+    display: grid;
+    align-items: end;
+    min-height: 420px;
+    padding: 138px 14px 14px;
     overflow: hidden;
     border-radius: var(--radius-card);
     background: var(--sand);
@@ -42,26 +67,27 @@
 }
 
 .feature-caption {
-    position: absolute;
+    position: relative;
     z-index: 1;
-    right: 24px;
-    bottom: 26px;
-    left: 24px;
     display: grid;
-    gap: 12px;
+    gap: 8px;
+    min-width: 0;
+    padding: clamp(14px, 2vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--cream);
 }
 
 .feature-title {
-    max-width: 14ch;
     margin: 0;
-    font-size: clamp(30px, 3vw, 42px);
-    line-height: 1.1;
-    letter-spacing: -.04em;
+    font: 650 clamp(23px, 2.5vw, 34px)/1.14 var(--display);
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
 }
 
 .feature-description {
     max-width: 36ch;
-    color: #fff6f0;
+    color: var(--muted);
     font-size: 15px;
     line-height: 1.5;
 }
@@ -71,6 +97,7 @@
     margin-top: 3px;
     border-bottom: 1px solid currentColor;
     padding-bottom: 4px;
+    color: var(--orange-action);
     font-size: 15px;
     font-weight: 700;
 }
@@ -82,8 +109,7 @@
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: clamp(20px, 4vw, 70px);
-    min-height: 620px;
-    padding: 55px clamp(30px, 6vw, 95px);
+    min-height: 0;
     background: #f7ebe0;
 }
 
@@ -95,23 +121,19 @@
 }
 
 .loc-copy h2 {
-    max-width: 12ch;
-    margin: 0 0 22px;
-    font-size: clamp(40px, 4.5vw, 65px);
-    line-height: 1.06;
-    letter-spacing: -.04em;
+    max-width: 18ch;
 }
 
 .loc-copy p {
-    max-width: 32ch;
-    margin: 0;
+    max-width: 42ch;
+    margin: 16px 0 0;
     color: #5e4b40;
     font-size: clamp(16px, 1.4vw, 19px);
     line-height: 1.55;
 }
 
 .loc-copy .locbutton {
-    margin-top: 27px;
+    margin-top: 16px;
     font-size: 15px;
 }
 
@@ -258,26 +280,14 @@
 
 @media (max-width: 950px) {
     .feature-slide {
-        min-height: 400px;
-    }
-
-    .location-feature {
-        min-height: 520px;
-        padding: 45px 38px;
-    }
-
-    .loc-copy h2 {
-        font-size: clamp(38px, 4.5vw, 48px);
+        min-height: 360px;
     }
 }
 
 @media (max-width: 650px) {
     .feature-slide {
-        min-height: 340px;
-    }
-
-    .feature-title {
-        font-size: 31px;
+        min-height: 308px;
+        padding: 112px 10px 10px;
     }
 
     .contact-media {
@@ -309,16 +319,8 @@
 
 @media (max-width: 650px) {
     .location-feature {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        min-height: 0;
-        padding: 46px 22px 20px;
-    }
-
-    .loc-copy h2 {
-        max-width: 14ch;
-        margin-bottom: 18px;
-        font-size: clamp(36px, 10vw, 43px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
     }
 
     .loc-copy p {
@@ -359,7 +361,7 @@
     display: grid;
     gap: 8px;
     width: min(100%, 300px);
-    margin: 24px 0 18px;
+    margin: 18px 0 0;
     color: var(--ink);
     font-size: 17px;
     line-height: 1.5;
@@ -407,9 +409,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 2px 24px;
-    padding: 14px clamp(20px, 5vw, 72px);
+    justify-content: flex-start;
+    gap: 0 20px;
+    padding: 8px var(--home-gutter);
     background: var(--sand);
 }
 .home-pain-note h2 {
@@ -422,4 +424,140 @@
     align-items: center;
     min-height: 44px;
     color: var(--orange-action);
+}
+
+/* Отзывы и врачи стоят на той же сетке, что услуги и прайс. */
+.home-main .reviews-top {
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-bottom: 20px;
+}
+
+.home-main .review-all-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font: inherit;
+    text-transform: none;
+}
+
+.home-main .review-quotes {
+    margin-top: 0;
+}
+
+.home-main .review-quotes figure {
+    min-height: 0;
+    gap: 12px;
+    padding: clamp(16px, 2vw, 26px);
+}
+
+.home-main .teamhead {
+    margin: 0;
+    text-align: left;
+}
+
+.home-main .team-intro {
+    margin: 12px 0 20px;
+    text-align: left;
+}
+
+.home-main .team-specialties {
+    justify-content: flex-start;
+    margin: 0 0 20px;
+}
+
+.home-main .teamgrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px clamp(12px, 2vw, 24px);
+}
+
+.home-main .doctor-photo {
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.home-main .doctor-role {
+    text-transform: none;
+}
+
+.home-main .team-cta {
+    justify-content: flex-start;
+    margin-top: 24px;
+}
+
+.home-main .price-intro p,
+.home-main .care-section > p,
+.home-main .contact-primary > [data-booking-description] {
+    margin: 12px 0 0;
+}
+
+.home-main .price-intro .locbutton {
+    margin-top: 20px;
+}
+
+.home-main .care-actions {
+    gap: 4px 20px;
+    margin: 16px 0 0;
+}
+
+.home-main .care-actions .locbutton {
+    margin: 0;
+}
+
+.home-main .care-section h2 {
+    text-wrap: balance;
+}
+
+@media (min-width: 761px) {
+    .home-main .services {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(20px, 4vw, 56px);
+    }
+
+    .home-main .price-section {
+        grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr);
+        gap: clamp(32px, 5vw, 72px);
+    }
+}
+
+@media (max-width: 950px) {
+    .home-page {
+        --home-gutter: 32px;
+    }
+}
+
+@media (max-width: 760px) {
+    .home-main .price-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .home-main .section-head {
+        align-items: flex-start;
+    }
+
+    .home-main .section-head .all-link {
+        align-self: flex-start;
+        margin: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .home-page {
+        --home-gutter: 20px;
+        --home-panel-space: 32px;
+    }
+
+    .home-main .review-quotes {
+        gap: 10px;
+    }
+
+    .home-main .teamgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-main .orange-wrap {
+        width: min(94%, 390px);
+    }
 }

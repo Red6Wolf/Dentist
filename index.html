@@ -13,7 +13,7 @@
     <link rel="preload" as="image" href="assets/clinic/hero-adult-v3.webp" />
     <link rel="stylesheet" href="styles/styles.css?v=patient-flow" />
     <link rel="stylesheet" href="styles/pages.css?v=separate-prices" />
-    <link rel="stylesheet" href="styles/home.css?v=clinic-hours" />
+    <link rel="stylesheet" href="styles/home.css?v=layout-rhythm" />
     <link rel="stylesheet" href="styles/refinement.css?v=compact-location" />
     <link rel="stylesheet" href="styles/price-transitions.css" />
     <script type="application/ld+json">
@@ -52,7 +52,7 @@
     <link rel="stylesheet" href="styles/care.css?v=first-visit-link" />
     <link rel="stylesheet" href="styles/patient-experience.css" />
     <link rel="stylesheet" href="styles/experience-polish.css" />
-    <link rel="stylesheet" href="styles/home-hero.css" />
+    <link rel="stylesheet" href="styles/home-hero.css?v=layout-rhythm" />
     <!-- metadata:start -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
@@ -71,7 +71,7 @@
     <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!-- metadata:end -->
   </head>
-  <body>
+  <body class="home-page">
     <div class="page">
       <a class="skip-link" href="#main-content">Перейти к содержимому</a>
       <!-- Первый экран и навигация -->
@@ -135,7 +135,7 @@
           </div>
         </div>
       </header>
-      <main id="main-content" tabindex="-1">
+      <main class="home-main" id="main-content" tabindex="-1">
         <aside class="panel home-pain-note" aria-labelledby="pain-note-title">
           <h2 id="pain-note-title">Болит зуб?</h2>
           <a class="content-link" href="tel:+74991853333">Уточнить ближайшее время приёма</a>
@@ -343,17 +343,14 @@
         <section class="panel reviews" id="reviews">
           <div class="reviews-top">
             <h2>Что говорят пациенты</h2>
-          </div>
-          <div class="review-sources">
-            <div class="review-source-links">
-              <a
-                href="https://yandex.ru/maps/org/apelsin/1796694882/reviews/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Читать все отзывы на Яндекс Картах
-              </a>
-            </div>
+            <a
+              class="review-all-link content-link"
+              href="https://yandex.ru/maps/org/apelsin/1796694882/reviews/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Читать все отзывы на Яндекс Картах
+            </a>
           </div>
           <div class="review-quotes">
             <figure>
