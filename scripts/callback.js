@@ -1,5 +1,5 @@
 // Успех показываем только после подтверждения доставки сервером.
-for (const form of document.querySelectorAll('[data-callback-form]')) {
+function setupCallback(form) {
     const status = form.querySelector('.callback-status');
     const submit = form.querySelector('[type="submit"]');
     const fields = ['name', 'phone', 'consent'];
@@ -75,4 +75,33 @@ for (const form of document.querySelectorAll('[data-callback-form]')) {
             status.focus({ preventScroll: true });
         }
     });
+}
+
+async function enableCallback(form) {
+    try {
+        const response = await fetch(form.action, {
+            headers: { Accept: 'application/json' },
+            cache: 'no-store',
+            signal: AbortSignal.timeout(4000)
+        });
+        if (!response.ok) return;
+        const configuration = await response.json();
+        if (configuration.available !== true) return;
+    } catch {
+        return;
+    }
+
+    setupCallback(form);
+    const section = form.closest('.callback-section');
+    const phone = section.querySelector('[data-callback-phone]');
+    const intro = section.querySelector('[data-callback-intro]');
+    phone.hidden = true;
+    phone.querySelector('h2').removeAttribute('id');
+    intro.querySelector('h2').id = 'request-title';
+    intro.hidden = false;
+    form.hidden = false;
+}
+
+for (const form of document.querySelectorAll('[data-callback-form]')) {
+    enableCallback(form);
 }

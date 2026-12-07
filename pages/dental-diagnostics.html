@@ -15,6 +15,48 @@
     <link rel="stylesheet" href="../styles/service-detail.css" />
     <link rel="stylesheet" href="../styles/patient-experience.css" />
     <link rel="stylesheet" href="../styles/experience-polish.css" />
+    <!-- metadata:start -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Апельсин" />
+    <meta property="og:title" content="Приём и диагностика — Апельсин" />
+    <meta property="og:description" content="Приём и диагностика: вопросы к консультации, цены и специалисты семейной стоматологии Апельсин." />
+    <meta property="og:url" content="https://stomatologiya-apelsin.ru/pages/dental-diagnostics.html" />
+    <meta property="og:image" content="https://stomatologiya-apelsin.ru/assets/clinic/share-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Стоматологический кабинет клиники «Апельсин»" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная",
+            "item": "https://stomatologiya-apelsin.ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Услуги",
+            "item": "https://stomatologiya-apelsin.ru/pages/services.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Приём и диагностика",
+            "item": "https://stomatologiya-apelsin.ru/pages/dental-diagnostics.html"
+          }
+        ]
+      }
+    </script>
+    <!-- metadata:end -->
   </head>
 
   <body>
@@ -56,6 +98,9 @@
       <h1>Приём и диагностика</h1>
       <p class="subpage-lead">Консультации стоматологов и снимки зубов. Посмотрите цены; необходимое обследование определяет врач.</p>
       <p class="service-context" data-service-context hidden></p>
+      <p class="service-price-preview" data-service-price-preview hidden>
+        <span data-price-name></span> <strong data-price-amount></strong>
+      </p>
       <div class="care-actions">
         <a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a>
         <a class="service-price-link" href="#service-cost">Посмотреть стоимость</a>
@@ -136,12 +181,17 @@
 </section>
 </section>
 <section class="panel callback-section" id="request" aria-labelledby="request-title">
-  <div>
-    <h2 id="request-title">Оставьте номер. Обсудим ваш вопрос.</h2>
-    <p>Администратор свяжется с вами, чтобы уточнить специалиста и время консультации. Заявка не бронирует время автоматически.</p>
-    <a class="content-link" href="tel:+74991853333">Или позвоните: +7 (499) 185-33-33</a>
+  <div data-callback-phone>
+    <h2 id="request-title">Запишитесь на консультацию</h2>
+    <p>Администратор поможет выбрать специалиста и время приёма.</p>
+    <a class="locbutton" href="tel:+74991853333">Позвонить в клинику</a>
   </div>
-  <form class="callback-form" data-callback-form action="/api/callback" method="post" novalidate>
+  <div data-callback-intro hidden>
+    <h2>Оставьте номер для обратного звонка</h2>
+    <p>Администратор свяжется с вами, чтобы уточнить специалиста и время консультации.</p>
+    <a class="content-link" href="tel:+74991853333">Позвонить: +7 (499) 185-33-33</a>
+  </div>
+  <form class="callback-form" data-callback-form action="/api/callback" method="post" novalidate hidden>
     <div class="callback-field">
       <label for="callback-name">ФИО</label>
       <input id="callback-name" name="name" autocomplete="name" maxlength="80" minlength="2" required aria-describedby="callback-name-error" />
@@ -159,7 +209,6 @@
     <p class="callback-policy"><a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
     <button class="locbutton" type="submit">Оставить заявку</button>
     <p class="callback-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-    <noscript><p>Для отправки формы включите JavaScript или позвоните по номеру выше.</p></noscript>
   </form>
 </section>
       </main>

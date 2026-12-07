@@ -179,7 +179,7 @@
 }
 .hero--family .hero-family-info {
     display: grid;
-    grid-template-columns: 1.25fr .7fr 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 24px;
     align-items: center;
     width: 94vw;
@@ -187,8 +187,7 @@
     padding: 24px 0 28px;
     border-bottom: 1px solid var(--line);
 }
-.hero-family-info > div,
-.hero-family-info > a:not(.hero-catalogue-link) {
+.hero-address-link {
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -204,12 +203,15 @@
     line-height: 1.6;
     font-weight: 500;
 }
-.hero-hours-break {
-    display: none;
+.hero-address-link .hero-route-label {
+    color: var(--orange-action);
+    font-weight: 650;
 }
-.hero-family-info strong .hero-hours-separator {
-    color: inherit;
-    font: inherit;
+.hero-route-label .icon-arrow {
+    width: 12px;
+    height: 12px;
+    margin-left: 4px;
+    vertical-align: middle;
 }
 .hero-catalogue-link {
     display: flex;
@@ -228,7 +230,7 @@
         color: #8f3a05;
         text-decoration-thickness: 2px;
     }
-    .hero-family-info a:hover strong,
+    .hero-address-link:hover .hero-route-label,
     .hero-catalogue-link:hover {
         text-decoration: underline;
         text-underline-offset: 4px;
@@ -272,17 +274,7 @@
         padding-inline: 18px;
     }
     .hero--family .hero-family-info {
-        grid-template-columns: 1.2fr .7fr 1fr;
         gap: 16px;
-    }
-    .hero-family-info .hero-hours-break {
-        display: initial;
-    }
-    .hero-family-info .hero-hours-separator {
-        display: none;
-    }
-    .hero-catalogue-link {
-        grid-column: 1 / -1;
     }
 }
 @media (max-width: 760px) {
@@ -363,30 +355,15 @@
     }
     .hero--family .hero-family-info {
         width: calc(100vw - 40px);
-        grid-template-columns: 1.2fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 110px);
         gap: 20px 14px;
         padding: 22px 0;
-    }
-    .hero-family-info > div {
-        justify-self: end;
     }
     .hero-catalogue-link {
         grid-column: auto;
         justify-content: end;
         font-size: 12px;
         gap: 8px;
-    }
-    .hero-family-info strong {
-        font-size: 13px;
-    }
-    .hero-family-info .hero-hours-break {
-        display: initial;
-    }
-    .hero-family-info .hero-hours-separator {
-        display: none;
-    }
-    .hero-family-info > div strong {
-        max-width: 140px;
     }
 }
 @media (max-width: 400px) {
@@ -406,11 +383,7 @@
         padding-inline: 14px;
     }
     .hero-catalogue-link {
-        font-size: 11px;
         gap: 5px;
-    }
-    .hero-family-info strong {
-        font-size: 12px;
     }
 }
 @media (prefers-reduced-motion: reduce) {

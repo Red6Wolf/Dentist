@@ -1,8 +1,10 @@
 """Общие части страниц: первый визит, навигация и правовая информация."""
 
+import json
 import re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTIONS = {
@@ -22,6 +24,74 @@ def breadcrumbs(title, direction=None):
             links.append(f'<li><a href="services.html#{direction}">{DIRECTIONS[direction]}</a></li>')
     links.append(f'<li><span aria-current="page" data-breadcrumb-current>{escape(title)}</span></li>')
     return '<nav class="breadcrumbs" aria-label="Вы здесь"><ol>\n' + "\n".join(links) + '\n</ol></nav>'
+
+
+SITE_URL = "https://stomatologiya-apelsin.ru/"
+SHARE_IMAGE = SITE_URL + "assets/clinic/share-preview.jpg"
+
+
+def head_metadata(source):
+    """Формирует превью и разметку из заголовка, канонического URL и видимых данных."""
+    source = re.sub(r'    <!-- metadata:start -->.*?<!-- metadata:end -->\n', '', source, flags=re.S)
+    title = " ".join(re.search(r'<title>(.*?)</title>', source, re.S)[1].split())
+    description = re.search(r'<meta\s+name="description"\s+content="([^"]*)"\s*/>', source, re.S)
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)"', source)[1]
+    prefix = "" if canonical == SITE_URL else "../"
+    properties = {
+        "og:type": "website",
+        "og:locale": "ru_RU",
+        "og:site_name": "Апельсин",
+        "og:title": unescape(title),
+        "og:description": unescape(description[1] if description else title),
+        "og:url": canonical,
+        "og:image": SHARE_IMAGE,
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Стоматологический кабинет клиники «Апельсин»",
+    }
+    markup = ['    <!-- metadata:start -->']
+    markup.extend(f'    <meta property="{name}" content="{escape(value, quote=True)}" />' for name, value in properties.items())
+    markup.extend([
+        '    <meta name="twitter:card" content="summary_large_image" />',
+        f'    <link rel="icon" href="{prefix}favicon.ico" sizes="any" />',
+        f'    <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml" />',
+        f'    <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png" />',
+    ])
+    if canonical == SITE_URL:
+        markup.append('    <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />')
+    if 'data-service-detail' in source:
+        crumbs = re.search(r'<nav class="breadcrumbs".*?</nav>', source, re.S)[0]
+        trail = re.findall(r'<li><a href="([^"]+)">(.*?)</a></li>', crumbs, re.S)
+        current = re.search(r'<span aria-current="page" data-breadcrumb-current>(.*?)</span>', crumbs, re.S)[1]
+        trail.append((canonical, current))
+        items = []
+        for position, (href, label) in enumerate(trail, 1):
+            url = SITE_URL if href == "../index.html" else urljoin(canonical, href)
+            items.append({"@type": "ListItem", "position": position, "name": unescape(label), "item": url})
+        data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+        markup.append(schema_script(data))
+    if canonical.endswith("/pages/doctors.html"):
+        profiles = []
+        for identifier, article in re.findall(r'<article class="profile-card" id="([^"]+)">(.*?)</article>', source, re.S):
+            photo = re.search(r'<img src="([^"]+)"', article)[1]
+            name = re.search(r'<h3>(.*?)</h3>', article, re.S)[1].strip()
+            role = re.search(r'<p>(.*?)</p>', article, re.S)[1].strip()
+            profiles.append({
+                "@type": "Person",
+                "name": unescape(name),
+                "jobTitle": unescape(role),
+                "url": canonical + "#" + identifier,
+                "image": urljoin(canonical, photo),
+                "worksFor": {"@id": SITE_URL + "#clinic", "@type": "Dentist", "name": "Апельсин"},
+            })
+        markup.append(schema_script({"@context": "https://schema.org", "@graph": profiles}))
+    markup.append('    <!-- metadata:end -->')
+    return source.replace('  </head>', "\n".join(markup) + "\n  </head>", 1)
+
+
+def schema_script(data):
+    payload = json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+    return '    <script type="application/ld+json">\n' + "\n".join("      " + line for line in payload.splitlines()) + '\n    </script>'
 
 
 def first_visit(identifier="first-visit"):
@@ -71,12 +141,17 @@ def contact_callout(prefix="", home=False):
 
 def callback_form():
     return '''<section class="panel callback-section" id="request" aria-labelledby="request-title">
-  <div>
-    <h2 id="request-title">Оставьте номер. Обсудим ваш вопрос.</h2>
-    <p>Администратор свяжется с вами, чтобы уточнить специалиста и время консультации. Заявка не бронирует время автоматически.</p>
-    <a class="content-link" href="tel:+74991853333">Или позвоните: +7 (499) 185-33-33</a>
+  <div data-callback-phone>
+    <h2 id="request-title">Запишитесь на консультацию</h2>
+    <p>Администратор поможет выбрать специалиста и время приёма.</p>
+    <a class="locbutton" href="tel:+74991853333">Позвонить в клинику</a>
   </div>
-  <form class="callback-form" data-callback-form action="/api/callback" method="post" novalidate>
+  <div data-callback-intro hidden>
+    <h2>Оставьте номер для обратного звонка</h2>
+    <p>Администратор свяжется с вами, чтобы уточнить специалиста и время консультации.</p>
+    <a class="content-link" href="tel:+74991853333">Позвонить: +7 (499) 185-33-33</a>
+  </div>
+  <form class="callback-form" data-callback-form action="/api/callback" method="post" novalidate hidden>
     <div class="callback-field">
       <label for="callback-name">ФИО</label>
       <input id="callback-name" name="name" autocomplete="name" maxlength="80" minlength="2" required aria-describedby="callback-name-error" />
@@ -94,7 +169,6 @@ def callback_form():
     <p class="callback-policy"><a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
     <button class="locbutton" type="submit">Оставить заявку</button>
     <p class="callback-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-    <noscript><p>Для отправки формы включите JavaScript или позвоните по номеру выше.</p></noscript>
   </form>
 </section>'''
 
@@ -137,6 +211,7 @@ def render(check=False):
             if title:
                 label = ' '.join(re.sub(r'<[^>]*>', '', title[1]).split())
                 result = re.sub(r'(<main\b[^>]*>)', lambda m: m[0] + '\n' + breadcrumbs(label), result, count=1)
+        result = head_metadata(result)
         if result != source:
             if check:
                 print(f"Нужно обновить {path.relative_to(ROOT)}")

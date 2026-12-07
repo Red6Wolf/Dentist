@@ -49,6 +49,11 @@ def validate_request(data):
     return values
 
 
+def callback_is_configured():
+    """Проверяет наличие обязательных настроек без подключения к почте."""
+    return bool(os.environ.get("SMTP_HOST") and (os.environ.get("SMTP_FROM") or os.environ.get("SMTP_USER")))
+
+
 def send_callback(values):
     """Отправляет заявку на почту клиники, не сохраняя её на сервере."""
     host = os.environ.get("SMTP_HOST")
@@ -113,7 +118,7 @@ class SiteHandler(SimpleHTTPRequestHandler):
             return False
 
         if len(parts) == 1:
-            return parts[0] in {"index.html", "robots.txt", "sitemap.xml"}
+            return parts[0] in {"index.html", "robots.txt", "sitemap.xml", "favicon.ico", "favicon.svg", "apple-touch-icon.png"}
 
         if parts[0] == "pages" and len(parts) == 2:
             return parts[1].endswith(".html")
@@ -127,7 +132,9 @@ class SiteHandler(SimpleHTTPRequestHandler):
         return False
 
     def do_GET(self):
-        if self.is_public_file():
+        if self.path == "/api/callback":
+            self.send_json(200, {"available": callback_is_configured()})
+        elif self.is_public_file():
             super().do_GET()
         else:
             self.send_error(404, "Not Found")

@@ -87,7 +87,7 @@ if (servicesCatalogue) {
     audiencePicker.className = 'audience-switch catalogue-audience';
     audiencePicker.setAttribute('role', 'group');
     audiencePicker.setAttribute('aria-label', 'Для кого нужна услуга');
-    const audienceButtons = ['adult', 'child'].map(key => {
+    const audienceButtons = ['child', 'adult'].map(key => {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.audience = key;

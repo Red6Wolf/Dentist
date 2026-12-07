@@ -21,6 +21,12 @@ if (servicePage) {
         if (priceLink) priceLink.href = "prices.html?service=" + parameters.get("service") + "#prices";
         if (table) {
             const rows = selected.prices.map(id => window.clinicPriceRows[id]).filter(Boolean);
+            const preview = servicePage.querySelector("[data-service-price-preview]");
+            if (preview && rows.length === 1) {
+                preview.querySelector("[data-price-name]").textContent = rows[0].name + ":";
+                preview.querySelector("[data-price-amount]").textContent = rows[0].price;
+                preview.hidden = false;
+            }
             table.tBodies[0].replaceChildren();
             for (const row of rows) {
                 const entry = document.createElement("tr");

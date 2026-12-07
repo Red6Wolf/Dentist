@@ -22,6 +22,9 @@
         "@type": "Dentist",
         "name": "Апельсин",
         "url": "https://stomatologiya-apelsin.ru/",
+        "@id": "https://stomatologiya-apelsin.ru/#clinic",
+        "image": "https://stomatologiya-apelsin.ru/assets/clinic/share-preview.jpg",
+        "sameAs": ["https://yandex.ru/maps/org/semeynaya_stomatologiya_apelsin/1796694882/"],
         "telephone": "+7-499-185-33-33",
         "address": {
           "@type": "PostalAddress",
@@ -51,6 +54,23 @@
     <link rel="stylesheet" href="styles/experience-polish.css" />
     <link rel="stylesheet" href="styles/home-hero.css" />
     <link rel="preload" href="assets/fonts/comfortaa-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- metadata:start -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Апельсин" />
+    <meta property="og:title" content="Апельсин — семейная стоматология в Москве" />
+    <meta property="og:description" content="Семейная стоматология «Апельсин» на Тайнинской улице. Приём взрослых и детей, лечение, гигиена и диагностика." />
+    <meta property="og:url" content="https://stomatologiya-apelsin.ru/" />
+    <meta property="og:image" content="https://stomatologiya-apelsin.ru/assets/clinic/share-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Стоматологический кабинет клиники «Апельсин»" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- metadata:end -->
   </head>
   <body>
     <div class="page">
@@ -106,10 +126,12 @@
             </div>
           </div>
         </div>
-        <div class="hero-family-info" aria-label="Адрес, часы и контакты клиники">
-          <a href="pages/contact.html"><span>Москва</span><strong>Тайнинская, 17к1</strong></a>
-          <div><span>Часы работы</span><strong>Пн–Пт 09–21<span class="hero-hours-separator"> · </span><br class="hero-hours-break">Сб–Вс 10–19</strong></div>
-          <a href="tel:+74991853333"><span>Позвонить в клинику</span><strong>+7 (499) 185-33-33</strong></a>
+        <div class="hero-family-info" aria-label="Адрес клиники и каталог услуг">
+          <a class="hero-address-link" href="pages/contact.html">
+            <strong>Москва, Тайнинская, 17к1</strong>
+            <span>Медведково · Бабушкинская</span>
+            <span class="hero-route-label">Как добраться <b class="icon-arrow" aria-hidden="true"></b></span>
+          </a>
           <a class="hero-catalogue-link" data-audience-services href="pages/services.html?audience=adult">Услуги для взрослых <b class="icon-arrow" aria-hidden="true"></b></a>
         </div>
       </header>
@@ -258,7 +280,7 @@
             <a class="content-link" href="tel:+74991853333">Задать вопрос о детском приёме</a>
           </div>
         </section>
-        <!-- Расположение клиники -->
+        <!-- Команда клиники -->
         <section class="panel team" id="team">
           <div class="teamhead">
             <h2>Врачи клиники</h2>
@@ -363,10 +385,10 @@
             <a href="pages/doctors.html">Все врачи и их опыт <b class="icon-arrow" aria-hidden="true"></b></a>
           </div>
         </section>
-        <!-- Прайс-лист -->
+        <!-- Расположение клиники -->
         <section class="panel location-feature" id="clinic">
           <div class="loc-copy">
-            <h2>Наша клиника на Тайнинской</h2>
+            <h2>Наша клиника на&nbsp;Тайнинской</h2>
             <p>Посмотрите кабинеты, детскую зону и вход со стороны Тайнинской улицы.</p>
             <dl class="clinic-hours" aria-label="Часы работы клиники">
               <div><dt>Пн–Пт</dt><dd>09:00–21:00</dd></div>
@@ -387,7 +409,7 @@
             </div>
           </div>
         </section>
-        <!-- Команда клиники -->
+        <!-- Прайс-лист -->
         <section class="panel price-section" id="prices">
           <div class="price-intro">
             <h2>Цены</h2>
@@ -534,12 +556,13 @@
     </figcaption>
   </figure>
 </template>
-        <!-- Связь с администратором -->
+        <!-- Первый визит -->
         <section class="panel section care-section" id="visit-intro">
           <h2>Первый визит начинается с ваших вопросов</h2>
           <p>Что будет на приёме, когда обсуждать стоимость и как рассказать врачу о тревоге — подготовьтесь заранее.</p>
           <div class="care-actions"><a class="locbutton" href="pages/first-visit.html">Подготовиться к первому визиту</a><a class="content-link" href="pages/prices.html#examples">Примеры стоимости</a></div>
         </section>
+        <!-- Связь с администратором -->
         <section class="panel contact-callout contact-callout--booking" id="booking" aria-labelledby="booking-title">
   <div>
     <h2 id="booking-title">Запишитесь на консультацию</h2>

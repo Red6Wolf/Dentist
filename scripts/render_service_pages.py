@@ -5,7 +5,7 @@ import json
 import re
 from html import escape, unescape
 from pathlib import Path
-from render_shared import breadcrumbs, first_visit, callback_form, render as render_shared
+from render_shared import breadcrumbs, first_visit, callback_form, head_metadata, render as render_shared
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PAGES = {
@@ -134,6 +134,9 @@ def render(check=False):
       <h1>{title}</h1>
       <p class="subpage-lead">{escape(item["lead"])}</p>
       <p class="service-context" data-service-context hidden></p>
+      <p class="service-price-preview" data-service-price-preview hidden>
+        <span data-price-name></span> <strong data-price-amount></strong>
+      </p>
       <div class="care-actions">
         <a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a>
         <a class="service-price-link" href="#service-cost">Посмотреть стоимость</a>
@@ -205,7 +208,7 @@ def render(check=False):
   </body>
 </html>
 '''
-        results.append(write_file(ROOT / f"pages/{slug}.html", markup, check))
+        results.append(write_file(ROOT / f"pages/{slug}.html", head_metadata(markup), check))
     legacy = {
         "implantation.html": ("implantology", "Имплантация зубов", ""),
         "veneers.html": ("aesthetics", "Виниры", ""),
@@ -231,6 +234,9 @@ def render(check=False):
       <h1>{title}</h1>
       <p class="subpage-lead">{lead}</p>
       <p class="service-context" data-service-context hidden></p>
+      <p class="service-price-preview" data-service-price-preview hidden>
+        <span data-price-name></span> <strong data-price-amount></strong>
+      </p>
       <div class="care-actions"><a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a><a class="service-price-link" href="#service-cost">Посмотреть стоимость</a></div>
     </div>
     <figure class="service-art">
@@ -261,7 +267,7 @@ def render(check=False):
         if 'src="../scripts/callback.js"' not in content:
             content = content.replace('    <script src="../scripts/navigation.js', '    <script src="../scripts/callback.js" defer></script>\n    <script src="../scripts/navigation.js')
         content = content.replace("Позвонить для записи", "Позвонить для консультации")
-        results.append(write_file(path, content, check))
+        results.append(write_file(path, head_metadata(content), check))
     results.append(render_shared(check))
     return all(results)
 

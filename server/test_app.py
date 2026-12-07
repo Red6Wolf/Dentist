@@ -43,6 +43,18 @@ class CallbackApiTests(unittest.TestCase):
         with response:
             return response.status, json.load(response)
 
+    def test_callback_availability_reflects_smtp_configuration(self):
+        configurations = [
+            ({}, False),
+            ({"SMTP_HOST": "smtp.example.com"}, False),
+            ({"SMTP_HOST": "smtp.example.com", "SMTP_USER": "clinic@example.com"}, True),
+        ]
+        for environment, expected in configurations:
+            with self.subTest(environment=environment), patch.dict("os.environ", environment, clear=True):
+                with urlopen(self.endpoint) as response:
+                    self.assertEqual(response.headers["Cache-Control"], "no-store")
+                    self.assertEqual(json.load(response), {"available": expected})
+
     def test_valid_application_is_passed_to_mailer(self):
         with patch.object(app, "send_callback") as send_callback:
             status, result = self.post({
