@@ -1132,33 +1132,103 @@
 }
 
 /* Фото, маршрут и запись используют одинаковые действия на главной и в контактах. */
-.contact-secondary-actions {
+.contact-phone {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 20px;
-    margin-top: 16px;
+    align-items: stretch;
+    gap: 8px;
 }
-.contact-secondary-actions > :is(button, a) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+
+.contact-phone .locbutton {
+    flex: 1;
 }
-.contact-secondary-actions [hidden],
+
+.contact-copy {
+    --contact-icon: url("../assets/icons/copy.svg");
+    display: grid;
+    flex: 0 0 48px;
+    place-items: center;
+    min-height: 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--orange-action);
+    cursor: pointer;
+}
+
+.contact-copy[hidden],
 .copy-phone-status:empty {
     display: none;
 }
-.contact-secondary-actions button {
-    border: 0;
-    padding: 0;
-    color: var(--ink);
-    background: transparent;
-    font: inherit;
-    text-decoration: underline;
-    cursor: pointer;
+
+.contact-icon {
+    display: block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: var(--contact-icon) center / contain no-repeat;
 }
-.copy-phone-status {
+
+.contact-email {
+    --contact-icon: url("../assets/icons/mail.svg");
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.contact-email > .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--sand);
+    color: var(--orange-action);
+    mask: none;
+}
+
+.contact-email > .contact-icon::before {
+    content: "";
+    display: block;
     width: 100%;
+    height: 100%;
+    background: currentColor;
+    mask: var(--contact-icon) center / 20px no-repeat;
+}
+
+.contact-email strong {
+    display: block;
+    font-weight: 650;
+}
+
+.contact-email-address {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .contact-copy:hover {
+        background: var(--sand);
+        border-color: var(--orange-action);
+    }
+
+    .contact-email:hover strong {
+        color: var(--orange-action);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.copy-phone-status {
+    margin: 8px 0 0;
     color: var(--muted);
     font-size: 14px;
 }
@@ -1187,20 +1257,31 @@
 .subpage-hero--clinic .breadcrumbs {
     margin: 0 0 20px;
 }
+.clinic-gallery .gallery-photo {
+    aspect-ratio: 4 / 3;
+}
+
 .clinic-gallery .gallery-photo img {
-    height: auto;
+    height: 100%;
+    aspect-ratio: auto;
 }
+
 .clinic-gallery--highlights .gallery-photo:first-child {
-    grid-column: span 2;
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 1;
 }
-.clinic-gallery--highlights .gallery-photo:first-child img {
-    aspect-ratio: 16 / 9;
+
+@media (max-width: 700px) {
+    .clinic-gallery--highlights .gallery-photo:first-child {
+        aspect-ratio: 16 / 9;
+    }
 }
+
 .contact-section .map-disclosure,
 .gallery-disclosure {
     margin-top: 24px;
 }
-:is(.map-disclosure, .gallery-disclosure, .visit-questions details) > summary {
+:is(.map-disclosure, .visit-questions details) > summary {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1210,7 +1291,7 @@
     font-weight: 650;
     cursor: pointer;
 }
-:is(.map-disclosure, .gallery-disclosure, .visit-questions details) > summary::after {
+:is(.map-disclosure, .visit-questions details) > summary::after {
     content: "";
     width: 8px;
     height: 8px;
@@ -1218,7 +1299,7 @@
     border-bottom: 1.5px solid currentColor;
     transform: translateY(-2px) rotate(45deg);
 }
-:is(.map-disclosure, .gallery-disclosure, .visit-questions details)[open] > summary::after {
+:is(.map-disclosure, .visit-questions details)[open] > summary::after {
     transform: translateY(2px) rotate(225deg);
 }
 .map-disclosure iframe {
@@ -1229,8 +1310,60 @@
     border: 0;
     border-radius: 12px;
 }
+.gallery-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: fit-content;
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--sand);
+    color: var(--ink);
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+}
+
+.gallery-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.gallery-disclosure > summary::after {
+    content: "";
+    flex: 0 0 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--orange-action);
+    border-bottom: 1.5px solid var(--orange-action);
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.gallery-disclosure[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.gallery-disclosure:not([open]) .gallery-toggle-label--open,
+.gallery-disclosure[open] .gallery-toggle-label {
+    display: none;
+}
+
 .gallery-disclosure .clinic-gallery {
-    margin-top: 12px;
+    margin-top: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gallery-disclosure > summary:hover {
+        border-color: var(--orange-action);
+        color: var(--orange-action);
+    }
+}
+
+@media (max-width: 650px) {
+    .gallery-disclosure > summary {
+        width: 100%;
+    }
 }
 .profile-heading .profile-fact {
     margin-top: 6px;

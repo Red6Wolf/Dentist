@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../styles/fonts.css" />
     <link rel="canonical" href="https://stomatologiya-apelsin.ru/pages/contact.html" />
     <link rel="stylesheet" href="../styles/styles.css?v=patient-flow" />
-    <link rel="stylesheet" href="../styles/pages.css?v=separate-prices" />
+    <link rel="stylesheet" href="../styles/pages.css?v=gallery-and-contact" />
     <link rel="stylesheet" href="../styles/home.css?v=patient-flow" />
     <link rel="stylesheet" href="../styles/refinement.css?v=compact-location" />
     <link rel="stylesheet" href="../styles/care.css?v=first-visit-link" />
@@ -78,20 +78,28 @@
                 <div><dt>Сб–Вс</dt><dd>10:00–19:00</dd></div>
               </dl>
               <div class="contact-actions">
-                <a class="locbutton" href="tel:+74991853333" aria-label="Позвонить в клинику: +7 (499) 185-33-33">
-                  +7 (499) 185-33-33
-                </a>
+                <div class="contact-phone">
+                  <a class="locbutton" href="tel:+74991853333" aria-label="Позвонить в клинику: +7 (499) 185-33-33">
+                    +7 (499) 185-33-33
+                  </a>
+                  <button class="contact-copy" type="button" aria-label="Скопировать номер" title="Скопировать номер" data-copy-phone hidden>
+                    <span class="contact-icon" aria-hidden="true"></span>
+                  </button>
+                </div>
                 <a class="all-link" href="https://yandex.ru/maps/?rtext=~55.885121%2C37.68524"
                    target="_blank" rel="noopener noreferrer">
                   Открыть маршрут <b class="icon-arrow" aria-hidden="true"></b>
                 </a>
               </div>
+              <p class="copy-phone-status" role="status"></p>
               <p class="selected-doctor" id="selected-doctor" hidden></p>
-              <div class="contact-secondary-actions">
-                <button class="text-action" type="button" data-copy-phone hidden>Скопировать номер</button>
-                <a class="content-link" id="booking-email" href="mailto:info@stomatologiya-apelsin.ru?subject=Запись%20на%20приём">Написать на почту</a>
-                <span class="copy-phone-status" role="status"></span>
-              </div>
+              <a class="contact-email" id="booking-email" href="mailto:info@stomatologiya-apelsin.ru?subject=Запись%20на%20приём">
+                <span class="contact-icon" aria-hidden="true"></span>
+                <span>
+                  <strong>Написать на почту</strong>
+                  <span class="contact-email-address">info@stomatologiya-apelsin.ru</span>
+                </span>
+              </a>
             </div>
             <figure class="contact-entrance">
               <img src="../assets/clinic/gallery-16.webp" alt="Вход в клинику со стороны Тайнинской улицы"
@@ -204,7 +212,7 @@
       </footer>
     </div>
     <script src="../scripts/navigation.js?v=patient-care" defer></script>
-    <script src="../scripts/contact.js" defer></script>
+    <script src="../scripts/contact.js?v=contact-actions" defer></script>
     <script src="../scripts/callback.js" defer></script>
     <script src="../scripts/interactions.js" defer></script>
   </body>

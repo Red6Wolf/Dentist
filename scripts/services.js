@@ -150,8 +150,11 @@ if (servicesCatalogue) {
         const card = document.createElement("article");
         card.className = "services-card";
         card.dataset.direction = direction.id;
-        const heading = document.createElement("div");
+        const heading = document.createElement("a");
         heading.className = "services-card__heading";
+        heading.href = window.clinicDirectionPages[direction.id];
+        const media = document.createElement("span");
+        media.className = "services-card__media";
         const image = document.createElement("img");
         image.className = "services-card__image";
         image.src = "../assets/services/" + window.clinicServiceImages[direction.id];
@@ -160,22 +163,24 @@ if (servicesCatalogue) {
         image.alt = "";
         image.loading = "lazy";
         image.decoding = "async";
+        media.append(image);
         const name = document.createElement("h2");
         name.id = "heading-" + direction.id;
-        const directionLink = document.createElement("a");
-        directionLink.className = "services-direction-link";
-        directionLink.href = window.clinicDirectionPages[direction.id];
-        directionLink.textContent = direction.title;
-        name.append(directionLink);
+        name.textContent = direction.title;
+        const directionArrow = document.createElement("span");
+        directionArrow.className = "icon-arrow";
+        directionArrow.setAttribute("aria-hidden", "true");
+        name.append(directionArrow);
+        heading.setAttribute("aria-labelledby", name.id);
         card.setAttribute("aria-labelledby", name.id);
         const description = document.createElement("p");
         description.textContent = direction.description + ".";
-        heading.append(name, description, image);
         const imageNote = document.createElement("p");
-        imageNote.className = "service-image-note";
+        imageNote.className = "services-card__image-note";
         imageNote.textContent = direction.id === "aesthetics"
             ? "Сюжетная иллюстрация, не клинический результат."
             : "Предметная иллюстрация, не клинический результат.";
+        heading.append(media, imageNote, name, description);
         const preview = document.createElement("ul");
         preview.className = "services-card__preview";
         for (const id of previews[direction.id]) {
@@ -219,7 +224,7 @@ if (servicesCatalogue) {
             guide.textContent = "Первый визит с ребёнком";
             actions.append(guide);
         }
-        card.append(heading, imageNote, preview, group, actions);
+        card.append(heading, preview, group, actions);
         directory.append(card);
 
         const option = document.createElement("option");

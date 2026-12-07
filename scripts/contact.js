@@ -25,15 +25,16 @@ if (doctorName) {
 }
 
 for (const button of document.querySelectorAll("[data-copy-phone]")) {
-    if (!navigator.clipboard || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) continue;
-    const status = button.parentElement.querySelector(".copy-phone-status");
+    if (!navigator.clipboard?.writeText) continue;
+    const phone = button.parentElement.querySelector('a[href^="tel:"]').textContent.trim();
+    const status = button.closest(".contact-primary").querySelector(".copy-phone-status");
     button.hidden = false;
     button.addEventListener("click", async () => {
         try {
-            await navigator.clipboard.writeText("+7 (499) 185-33-33");
+            await navigator.clipboard.writeText(phone);
             status.textContent = "Номер скопирован";
         } catch {
-            status.textContent = "Не удалось скопировать. Номер: +7 (499) 185-33-33.";
+            status.textContent = "Не удалось скопировать номер.";
         }
     });
 }

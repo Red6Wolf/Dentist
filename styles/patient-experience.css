@@ -708,12 +708,6 @@ html:has([data-service-detail]) {
 .service-page .service-section-nav a {
     transition: none;
 }
-.services-card > .service-image-note {
-    margin: 10px 0 0;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-}
 .profile-heading h3 {
     margin: 0;
     font-size: clamp(18px, 2vw, 25px);
