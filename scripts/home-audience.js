@@ -22,10 +22,17 @@ const childRows = [
     { title: 'Профилактика и уход', description: 'Какие процедуры подходят ребёнку — обсудите с врачом', href: 'pages/dental-hygiene.html' }
 ];
 const childSlides = [
-    { ...childRows[0], image: 'assets/clinic/gallery-13.webp' },
-    { ...childRows[1], image: 'assets/clinic/gallery-04.webp' },
-    { ...childRows[2], image: 'assets/clinic/gallery-09.webp' },
-    { title: 'Родителям перед визитом', description: 'Какие документы взять и о чём спросить при записи', href: 'pages/first-visit.html#children', image: 'assets/clinic/gallery-03.webp' }
+    { ...childRows[0], image: 'assets/clinic/gallery-13.webp', width: 960, height: 640 },
+    { ...childRows[1], image: 'assets/clinic/gallery-03.webp', width: 960, height: 640 },
+    { ...childRows[2], image: 'assets/clinic/gallery-01.webp', width: 900, height: 524 },
+    {
+        title: 'Родителям перед визитом',
+        description: 'Какие документы взять и о чём спросить при записи',
+        href: 'pages/first-visit.html#children',
+        image: 'assets/clinic/gallery-20.webp',
+        width: 960,
+        height: 640
+    }
 ];
 const variants = [
     ['#services h2', 'Что нужно вашему ребёнку?'],
@@ -69,8 +76,8 @@ window.updateHomeAudience = audience => {
         slide.querySelector('h3').textContent = content.title;
         slide.querySelector('.feature-description').textContent = content.description;
         const image = slide.querySelector('img');
-        image.width = child ? 960 : content.width;
-        image.height = child ? 640 : content.height;
+        image.width = content.width;
+        image.height = content.height;
         image.src = content.image;
         slide.querySelector('.feature-open').firstChild.textContent = 'Подробнее ';
     });
