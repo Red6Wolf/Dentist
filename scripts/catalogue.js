@@ -68,7 +68,7 @@ function indexPriceGroup(group) {
     const sections = [...table.tBodies].map((section) => {
         const heading = section.querySelector("[data-price-subgroup]")?.textContent ?? "";
         const rows = [...section.querySelectorAll("[data-price-row]")].map((row) => {
-            const name = row.cells[0].textContent.trim();
+            const name = (row.querySelector("[data-price-name]") || row.cells[0]).textContent.trim();
             return { element: row, name, normalizedName: normalizePriceText(name), searchText: normalizePriceText(context + " " + heading + " " + name + " " + (row.dataset.priceAlias || "")) };
         });
         return { element: section, rows };

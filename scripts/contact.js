@@ -11,7 +11,7 @@ const doctors = {
 };
 
 const doctorId = new URLSearchParams(window.location.search).get("doctor");
-const doctorName = doctors[doctorId];
+const doctorName = Object.hasOwn(doctors, doctorId) ? doctors[doctorId] : null;
 
 if (doctorName) {
     const notice = document.getElementById("selected-doctor");
@@ -22,4 +22,28 @@ if (doctorName) {
     notice.textContent = `Вы выбрали врача: ${doctorName}. Назовите его администратору при звонке.`;
     notice.hidden = false;
     emailLink.href = `mailto:info@stomatologiya-apelsin.ru?subject=${subject}&body=${body}`;
+}
+
+for (const button of document.querySelectorAll("[data-copy-phone]")) {
+    if (!navigator.clipboard || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) continue;
+    const status = button.parentElement.querySelector(".copy-phone-status");
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText("+7 (499) 185-33-33");
+            status.textContent = "Номер скопирован";
+        } catch {
+            status.textContent = "Не удалось скопировать. Номер: +7 (499) 185-33-33.";
+        }
+    });
+}
+
+const mapDisclosure = document.querySelector(".map-disclosure");
+if (mapDisclosure) {
+    const embed = mapDisclosure.querySelector("[data-map-embed]");
+    mapDisclosure.hidden = false;
+    mapDisclosure.addEventListener("toggle", () => {
+        if (!mapDisclosure.open || !embed.isConnected) return;
+        embed.replaceWith(embed.content.cloneNode(true));
+    });
 }

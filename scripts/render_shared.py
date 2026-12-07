@@ -202,14 +202,16 @@ def contact_callout(prefix="", home=False):
 </section>'''
 
 
-def callback_form():
-    return '''<section class="panel callback-section" id="request" aria-labelledby="request-title">
-  <div data-callback-phone>
+def callback_form(prefix="", show_phone=True):
+    fallback = '''  <div data-callback-phone>
     <h2 id="request-title">Запишитесь на консультацию</h2>
     <p>Администратор поможет выбрать специалиста и время приёма.</p>
     <a class="locbutton" href="tel:+74991853333">Позвонить в клинику</a>
   </div>
-  <div data-callback-intro hidden>
+'''
+    hidden = "" if show_phone else " hidden"
+    return f'''<section class="panel callback-section" id="request" aria-labelledby="request-title"{hidden}>
+{fallback if show_phone else ""}  <div data-callback-intro hidden>
     <h2>Оставьте номер для обратного звонка</h2>
     <p>Администратор свяжется с вами, чтобы уточнить специалиста и время консультации.</p>
     <a class="content-link" href="tel:+74991853333">Позвонить: +7 (499) 185-33-33</a>
@@ -226,10 +228,10 @@ def callback_form():
       <p class="field-error" id="callback-phone-error" hidden></p>
     </div>
     <div class="callback-consent">
-      <label><input type="checkbox" name="consent" required aria-describedby="callback-consent-error" /><span>Даю <a href="personal-data-consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для обратного звонка.</span></label>
+      <label><input type="checkbox" name="consent" required aria-describedby="callback-consent-error" /><span>Даю <a href="{prefix}personal-data-consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для обратного звонка.</span></label>
       <p class="field-error" id="callback-consent-error" hidden></p>
     </div>
-    <p class="callback-policy"><a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+    <p class="callback-policy"><a href="{prefix}privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
     <button class="locbutton" type="submit">Оставить заявку</button>
     <p class="callback-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
   </form>
@@ -274,6 +276,14 @@ def render(check=False):
             if title:
                 label = ' '.join(re.sub(r'<[^>]*>', '', title[1]).split())
                 result = re.sub(r'(<main\b[^>]*>)', lambda m: m[0] + '\n' + breadcrumbs(label), result, count=1)
+        result = re.sub(
+            r'<span class="nav-hours">\s*Пн–Пт <span class="nav-time-range">9–21</span> · Сб–Вс <span class="nav-time-range">10–19</span>\s*</span>',
+            '<span class="nav-hours"><span class="nav-time-range">Пн–Пт 9–21</span> <span class="nav-time-range">Сб–Вс 10–19</span></span>',
+            result,
+        )
+        if '<!-- contact-request:start -->' in result:
+            request = "<!-- contact-request:start -->\n" + callback_form(prefix, show_phone=False) + "\n<!-- contact-request:end -->"
+            result = re.sub(r'<!-- contact-request:start -->.*?<!-- contact-request:end -->', lambda _: request, result, flags=re.S)
         result = head_metadata(service_footer(result, prefix))
         if result != source:
             if check:

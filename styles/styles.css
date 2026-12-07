@@ -1005,7 +1005,7 @@ main:focus {
     display: inline-flex;
     align-items: center;
     gap: .12em;
-    font-size: clamp(80px,14vw,180px);
+    font-size: clamp(42px,8vw,88px);
     line-height: .8;
     letter-spacing: -.075em;
     font-weight: 600;
@@ -1431,7 +1431,7 @@ main:focus {
     }
 
     .big-logo {
-        font-size: clamp(48px, 15vw, 75px);
+        font-size: clamp(38px, 11vw, 58px);
         margin: 18px 0;
     }
 

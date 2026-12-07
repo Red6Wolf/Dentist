@@ -95,11 +95,14 @@ async function enableCallback(form) {
     const section = form.closest('.callback-section');
     const phone = section.querySelector('[data-callback-phone]');
     const intro = section.querySelector('[data-callback-intro]');
-    phone.hidden = true;
-    phone.querySelector('h2').removeAttribute('id');
+    if (phone) {
+        phone.hidden = true;
+        phone.querySelector('h2').removeAttribute('id');
+    }
     intro.querySelector('h2').id = 'request-title';
     intro.hidden = false;
     form.hidden = false;
+    section.hidden = false;
 }
 
 for (const form of document.querySelectorAll('[data-callback-form]')) {

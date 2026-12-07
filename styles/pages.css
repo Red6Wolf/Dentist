@@ -1130,3 +1130,111 @@
         padding-inline-end: 55px;
     }
 }
+
+/* Фото, маршрут и запись используют одинаковые действия на главной и в контактах. */
+.contact-secondary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 20px;
+    margin-top: 16px;
+}
+.contact-secondary-actions > :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+.contact-secondary-actions [hidden],
+.copy-phone-status:empty {
+    display: none;
+}
+.contact-secondary-actions button {
+    border: 0;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.copy-phone-status {
+    width: 100%;
+    color: var(--muted);
+    font-size: 14px;
+}
+.home-contact .contact-primary h2 {
+    margin: 0 0 16px;
+    font: 650 clamp(28px, 3.5vw, 46px)/1.15 var(--display);
+}
+.home-contact .contact-primary > [data-booking-description] {
+    max-width: 46ch;
+    color: var(--muted);
+    line-height: 1.6;
+}
+.clinic-visit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.clinic-visit-row .contact-address {
+    margin-top: 0;
+}
+.clinic-visit-row .locbutton {
+    margin: 0;
+}
+.subpage-hero--clinic .breadcrumbs {
+    margin: 0 0 20px;
+}
+.clinic-gallery .gallery-photo img {
+    height: auto;
+}
+.clinic-gallery--highlights .gallery-photo:first-child {
+    grid-column: span 2;
+}
+.clinic-gallery--highlights .gallery-photo:first-child img {
+    aspect-ratio: 16 / 9;
+}
+.contact-section .map-disclosure,
+.gallery-disclosure {
+    margin-top: 24px;
+}
+:is(.map-disclosure, .gallery-disclosure, .visit-questions details) > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    width: fit-content;
+    color: var(--ink);
+    font-weight: 650;
+    cursor: pointer;
+}
+:is(.map-disclosure, .gallery-disclosure, .visit-questions details) > summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+:is(.map-disclosure, .gallery-disclosure, .visit-questions details)[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+.map-disclosure iframe {
+    display: block;
+    margin-top: 12px;
+    width: 100%;
+    height: clamp(280px, 42vw, 450px);
+    border: 0;
+    border-radius: 12px;
+}
+.gallery-disclosure .clinic-gallery {
+    margin-top: 12px;
+}
+.profile-heading .profile-fact {
+    margin-top: 6px;
+    color: var(--orange-action);
+    font-size: 14px;
+    font-weight: 650;
+}

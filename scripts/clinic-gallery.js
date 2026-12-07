@@ -65,9 +65,9 @@ if (allGalleryPhotos.length > 0 && typeof HTMLDialogElement !== "undefined") {
         photo.addEventListener("click", (event) => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            const group = photo.closest(".license-gallery, .clinic-gallery");
+            const group = photo.closest(".license-gallery, #gallery");
             galleryPhotos = allGalleryPhotos.filter((item) =>
-                item.closest(".license-gallery, .clinic-gallery") === group
+                item.closest(".license-gallery, #gallery") === group
             );
             viewer.setAttribute("aria-label", photo.classList.contains("license-photo")
                 ? "Лицензия и приложение" : "Фотографии клиники");

@@ -216,16 +216,6 @@ html:has([data-service-detail]) {
 .service-page > #service-cost {
     background: var(--patient-peach);
 }
-.service-page .service-reading #service-steps {
-    background: var(--ink);
-    color: var(--cream);
-}
-.service-page #service-steps p {
-    color: #efdfd0;
-}
-.service-page #service-steps li {
-    border-color: #8e7867;
-}
 .service-page .service-reading p,
 .service-page > .care-section p,
 .first-visit-guide p,
@@ -329,7 +319,7 @@ html:has([data-service-detail]) {
 .nav-expand {
     display: inline-grid;
     place-content: center;
-    width: 30px;
+    width: 24px;
     height: 44px;
     padding: 0;
     border: 0;
@@ -583,8 +573,10 @@ html:has([data-service-detail]) {
         max-width: 49%;
     }
     .nav-hours {
-        white-space: normal;
-        font-size: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 6px;
+        font-size: 13px;
         line-height: 1.4;
     }
     .mobile-menu-button {
@@ -834,6 +826,7 @@ html:has([data-service-detail]) {
     padding: clamp(28px, 5vw, 72px);
     background: var(--patient-peach);
 }
+.callback-section[hidden],
 .callback-section > [hidden] {
     display: none;
 }

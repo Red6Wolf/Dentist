@@ -134,7 +134,7 @@
 
 .bubble {
     position: absolute;
-    width: clamp(92px, 11vw, 138px);
+    width: clamp(98px, 12vw, 152px);
     aspect-ratio: 1;
     border: 4px solid #f7ebe0;
     border-radius: 50%;
@@ -385,4 +385,41 @@
     display: grid;
     justify-items: start;
     gap: 6px;
+}
+
+/* Без наведения кадры листаются обычным горизонтальным жестом. */
+.feature-slider[data-manual] .feature-slides {
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% - 24px);
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) var(--sand);
+}
+.feature-slider[data-manual] .feature-slide {
+    grid-area: auto;
+    scroll-snap-align: start;
+}
+
+.home-pain-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 24px;
+    padding: 14px clamp(20px, 5vw, 72px);
+    background: var(--sand);
+}
+.home-pain-note h2 {
+    margin: 0;
+    font: 650 clamp(20px, 2.4vw, 28px)/1.2 var(--display);
+    color: var(--ink);
+}
+.home-pain-note a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--orange-action);
 }

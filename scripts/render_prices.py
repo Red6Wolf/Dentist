@@ -98,6 +98,13 @@ def price_alias(row):
     return f' data-price-alias="{escape(row["source_name"], quote=True)}"'
 
 
+def price_name_cell(group, row):
+    name = f'<span data-price-name>{escape(row["name"])}</span>'
+    if "children" in row_directions(group, row).split(","):
+        name += '<span class="price-audience-tag">Детям</span>'
+    return name
+
+
 def table(group):
     lines = [f'<table class="price-table full-price-table" aria-label="{escape(group["label"])}">']
     lines.append(f"    {COLUMNS}")
@@ -109,7 +116,7 @@ def table(group):
         for row in section["rows"]:
             lines.extend([
                 f'        <tr id="{row["id"]}" data-price-row data-directions="{row_directions(group, row)}"{price_alias(row)}>',
-                f'            <td>{escape(row["name"])}</td>',
+                f'            <td>{price_name_cell(group, row)}</td>',
                 f'            <td>{escape(row["price"])}</td>',
                 "        </tr>",
             ])
@@ -166,6 +173,9 @@ def care_prices(rows, selected):
 def cost_examples(rows):
     examples = [
         ("Комплексная гигиена", ["p02-01"], "В названии позиции указаны ультразвук, Air-Flow и полировка. Дополнительные процедуры обсудите с врачом."),
+        ("Реставрация зуба", ["p03-05"], "Цена одной реставрации первой категории сложности. Осмотр и другие процедуры рассчитываются отдельно, если они понадобятся."),
+        ("Удаление постоянного зуба", ["p05-08"], "Цена удаления подвижного постоянного зуба первой степени сложности. Другие варианты удаления указаны в полном прайсе."),
+        ("Циркониевая коронка", ["p07-07"], "Цена указанной в таблице цельноциркониевой коронки. Подготовку зуба и временную конструкцию, если они нужны, уточните на консультации."),
         ("Лечение пульпита молочного зуба в два посещения", ["p04-04", "p04-05"], "В обеих позициях прайса учтена светоотверждаемая пломба. Диагностику и другие необходимые процедуры уточните отдельно."),
         ("Лечение пульпита молочного зуба в три посещения", ["p04-06", "p04-07", "p04-08"], "Это другой сценарий лечения. Число посещений определяет врач. Диагностика и дополнительные процедуры могут оплачиваться отдельно."),
     ]

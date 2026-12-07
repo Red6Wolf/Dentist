@@ -17,6 +17,31 @@ SPECIAL_PAGES = {
 }
 
 
+LEGACY_STEPS = {
+    "implantation.html": (
+        "Имплантация: что уточнить",
+        [
+            ("Состав лечения", "Попросите врача отдельно назвать этапы установки импланта, протезирования и возможной подготовки."),
+            ("Состав стоимости", "В таблице ниже есть отдельные работы и коронки. Уточните цену установки импланта, его систему и смету по всему плану."),
+        ],
+    ),
+    "veneers.html": (
+        "Виниры: что уточнить",
+        [
+            ("Выбор материала", "Обсудите желаемый результат, материал и число зубов. В прайсе отдельно указан винир E-MAX."),
+            ("Подготовка и установка", "Уточните, потребуется ли подготовительное лечение и за какие работы выставляется отдельная цена."),
+        ],
+    ),
+    "orthodontics.html": (
+        "Исправление прикуса: что уточнить",
+        [
+            ("Выбор аппарата", "Обсудите с ортодонтом, какие варианты подходят: брекеты, элайнеры или съёмный аппарат."),
+            ("Состав плана", "Попросите разделить расчёт на подготовку, аппарат, его установку, последующие визиты и удержание результата."),
+        ],
+    ),
+}
+
+
 def read_services(source):
     services = {}
     for direction, body in re.findall(r'<details class="directory-group" id="([^"]+)">(.*?)</details>', source, re.S):
@@ -148,6 +173,10 @@ def render(check=False):
         doctor_target = "doctors.html" + ("#" + item["doctors"] if item["doctors"] else "")
         questions = item["questions"]
         questions_html = "\n".join(f'<li>{escape(question)}</li>' for question in questions)
+        steps_html = "\n".join(
+            f'<li><h3>{escape(label)}</h3><p>{escape(text)}</p></li>'
+            for label, text in item["steps"]
+        )
         body = f'''<section class="panel subpage-section service-intro">
   {breadcrumbs(item["title"], direction)}
   <h1>{title}</h1>
@@ -172,20 +201,18 @@ def render(check=False):
 {service_illustration(direction, title, images[direction], "    ")}
   </section>
   <section id="service-steps" aria-labelledby="service-steps-title">
-    <h2 id="service-steps-title">От вопроса к понятному плану</h2>
-    <ol class="service-steps">
-      <li><h3>При записи</h3><p>Назовите интересующую услугу и уточните подходящего специалиста. О подготовке спросите заранее.</p></li>
-      <li><h3>На консультации</h3><p>Обсудите свою задачу и необходимую диагностику. Попросите объяснить предлагаемые варианты.</p></li>
-      <li><h3>Перед лечением</h3><p>Уточните этапы, число посещений и состав расчёта. Задайте оставшиеся вопросы до начала процедур.</p></li>
-    </ol>
+    <h2 id="service-steps-title">Что уточнить по этой услуге</h2>
+    <ul class="service-steps">
+{steps_html}
+    </ul>
   </section>
   <section id="service-cost" aria-labelledby="service-cost-title">
     <h2 id="service-cost-title">Стоимость и её состав</h2>
-    <p data-service-cost-note>Ниже — отдельные позиции прайса по теме. Они не складываются автоматически в стоимость лечения: нужный объём определяет врач.</p>
+    <p data-service-cost-note>Ниже — цены отдельных процедур. После осмотра врач подскажет, какие из них нужны и сколько будет стоить лечение.</p>
     {price_table(rows, item["prices"])}
     <div class="service-cost-explanation">
-      <div><h3>Что указано в цене</h3><p>Материал, этап или объём, прямо названный в строке прайса. Обратите внимание на оплату за канал, зуб или посещение.</p></div>
-      <div><h3>Что уточнить отдельно</h3><p>Нужны ли диагностика, обезболивание, подготовка и контроль. Попросите перечислить включённые и дополнительные процедуры в вашем расчёте.</p></div>
+      <div><h3>Что указано в цене</h3><p>Посмотрите, за что указана цена: за один зуб, канал, посещение или весь комплекс.</p></div>
+      <div><h3>Что уточнить отдельно</h3><p>Попросите объяснить, что входит в план и за что может понадобиться доплата.</p></div>
     </div>
     <a class="content-link" data-service-full-price href="prices.html?direction={direction}">Все цены направления</a>
   </section>
@@ -256,10 +283,19 @@ def render(check=False):
         content = content.replace('<section class="panel subpage-section care-section" id="service-about">', '<section class="panel subpage-section care-section">')
         content = content.replace('<section class="panel subpage-section care-section">', '<section class="panel subpage-section care-section" id="service-about">', 1)
         about = re.search(r'<section class="panel subpage-section care-section" id="service-about">.*?</section>', content, re.S)
-        about_markup = re.sub(r'\n[ \t]*<figure class="service-art">.*?</figure>', '', about[0], flags=re.S)
+        heading, steps = LEGACY_STEPS[page]
+        step_rows = "\n".join(
+            f'            <li><h3>{escape(label)}</h3><p>{escape(text)}</p></li>'
+            for label, text in steps
+        )
         illustration = service_illustration(direction, title, images[direction], "          ")
-        closing = "\n        </section>"
-        about_markup = about_markup.replace(closing, "\n" + illustration + closing)
+        about_markup = f'''<section class="panel subpage-section care-section" id="service-about">
+          <h2>{escape(heading)}</h2>
+          <ul class="service-questions">
+{step_rows}
+          </ul>
+{illustration}
+        </section>'''
         content = content[:about.start()] + about_markup + content[about.end():]
         content = content.replace('<h2 id="service-cost">', '<h2>')
         cost = re.search(r'<section class="panel subpage-section care-section">\s*<h2>\s*Стоимость и её состав', content)

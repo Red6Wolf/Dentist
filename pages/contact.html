@@ -45,7 +45,7 @@
               <span class="brand-name">Апельсин</span>
               <span class="brand-caption">стоматология</span>
             </a>
-            <a class="nav-address" href="contact.html" aria-label="Часы работы клиники и контакты"><span class="nav-hours">Пн–Пт <span class="nav-time-range">9–21</span> · Сб–Вс <span class="nav-time-range">10–19</span></span></a>
+            <a class="nav-address" href="contact.html" aria-label="Часы работы клиники и контакты"><span class="nav-hours"><span class="nav-time-range">Пн–Пт 9–21</span> <span class="nav-time-range">Сб–Вс 10–19</span></span></a>
           </div>
           <div class="navlinks">
             <a href="services.html">Услуги</a><a href="doctors.html">Врачи</a
@@ -69,7 +69,7 @@
 </ol></nav>
         <section class="panel subpage-section contact-section">
           <div class="contact-layout">
-            <div class="contact-primary">
+            <div class="contact-primary" id="booking">
               <h1>Контакты и запись</h1>
               <p class="contact-address">Москва, Тайнинская улица, 17, корпус 1</p>
               <p class="contact-metro">Медведково · Бабушкинская</p>
@@ -86,6 +86,12 @@
                   Открыть маршрут <b class="icon-arrow" aria-hidden="true"></b>
                 </a>
               </div>
+              <p class="selected-doctor" id="selected-doctor" hidden></p>
+              <div class="contact-secondary-actions">
+                <button class="text-action" type="button" data-copy-phone hidden>Скопировать номер</button>
+                <a class="content-link" id="booking-email" href="mailto:info@stomatologiya-apelsin.ru?subject=Запись%20на%20приём">Написать на почту</a>
+                <span class="copy-phone-status" role="status"></span>
+              </div>
             </div>
             <figure class="contact-entrance">
               <img src="../assets/clinic/gallery-16.webp" alt="Вход в клинику со стороны Тайнинской улицы"
@@ -93,27 +99,45 @@
               <figcaption>Вход в клинику со стороны Тайнинской улицы</figcaption>
             </figure>
           </div>
-          <div class="map-card map-card--yandex">
-            <iframe
-              title="Яндекс Карты: стоматология Апельсин, Тайнинская улица, 17, корпус 1"
-              src="https://yandex.ru/map-widget/v1/?ll=37.68524%2C55.885121&amp;z=17&amp;pt=37.68524%2C55.885121%2Cpm2rdl"
-              loading="lazy"
-              allowfullscreen
-            ></iframe>
-          </div>
+          <details class="map-disclosure" hidden>
+            <summary>Показать карту</summary>
+            <template data-map-embed>
+              <iframe
+                title="Яндекс Карты: стоматология Апельсин, Тайнинская улица, 17, корпус 1"
+                src="https://yandex.ru/map-widget/v1/?ll=37.68524%2C55.885121&amp;z=17&amp;pt=37.68524%2C55.885121%2Cpm2rdl"
+                allowfullscreen
+              ></iframe>
+            </template>
+          </details>
         </section>
-        <section class="panel contact-callout" id="booking" aria-labelledby="booking-title">
-  <div>
-    <h2 id="booking-title">Давайте обсудим ваш вопрос</h2>
-    <p data-booking-description>Позвоните администратору: уточните специалиста, стоимость консультации и удобное время. Не обязательно заранее выбирать процедуру.</p>
-    <p class="selected-doctor" id="selected-doctor" hidden></p>
+<!-- contact-request:start -->
+<section class="panel callback-section" id="request" aria-labelledby="request-title" hidden>
+  <div data-callback-intro hidden>
+    <h2>Оставьте номер для обратного звонка</h2>
+    <p>Администратор свяжется с вами, чтобы уточнить специалиста и время консультации.</p>
+    <a class="content-link" href="tel:+74991853333">Позвонить: +7 (499) 185-33-33</a>
   </div>
-  <div class="contact-callout__actions">
-    <a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a>
-    <a class="content-link" id="booking-email" href="mailto:info@stomatologiya-apelsin.ru?subject=Запись%20на%20приём">Написать на электронную почту</a>
-    <a class="content-link" href="first-visit.html">Что уточнить перед визитом</a>
-  </div>
+  <form class="callback-form" data-callback-form action="/api/callback" method="post" novalidate hidden>
+    <div class="callback-field">
+      <label for="callback-name">ФИО</label>
+      <input id="callback-name" name="name" autocomplete="name" maxlength="80" minlength="2" required aria-describedby="callback-name-error" />
+      <p class="field-error" id="callback-name-error" hidden></p>
+    </div>
+    <div class="callback-field">
+      <label for="callback-phone">Номер телефона</label>
+      <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="Например, +7 999 123-45-67" required aria-describedby="callback-phone-error" />
+      <p class="field-error" id="callback-phone-error" hidden></p>
+    </div>
+    <div class="callback-consent">
+      <label><input type="checkbox" name="consent" required aria-describedby="callback-consent-error" /><span>Даю <a href="personal-data-consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для обратного звонка.</span></label>
+      <p class="field-error" id="callback-consent-error" hidden></p>
+    </div>
+    <p class="callback-policy"><a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+    <button class="locbutton" type="submit">Оставить заявку</button>
+    <p class="callback-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+  </form>
 </section>
+<!-- contact-request:end -->
       </main>
       <footer class="panel footer">
         <div class="foot-cols">
@@ -181,6 +205,7 @@
     </div>
     <script src="../scripts/navigation.js?v=patient-care" defer></script>
     <script src="../scripts/contact.js" defer></script>
+    <script src="../scripts/callback.js" defer></script>
     <script src="../scripts/interactions.js" defer></script>
   </body>
 </html>

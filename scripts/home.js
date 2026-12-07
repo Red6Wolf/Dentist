@@ -4,6 +4,12 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (slider) {
     const slides = [...slider.querySelectorAll(".feature-slide")];
+    const track = slider.querySelector(".feature-slides");
+    const hasHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    function manualMode() {
+        return !hasHover.matches || reducedMotion.matches;
+    }
     const slideMotion = { duration: 420, easing: "cubic-bezier(.23, 1, .32, 1)" };
     let active = 0;
     let timer = 0;
@@ -19,6 +25,13 @@ if (slider) {
 
         for (const animation of runningAnimations) animation.cancel();
         runningAnimations = [];
+        if (manualMode()) {
+            for (const slide of slides) {
+                slide.hidden = false;
+                slide.inert = false;
+            }
+            return;
+        }
         for (const slide of slides) {
             slide.inert = slide !== current;
             slide.hidden = slide !== current;
@@ -46,7 +59,7 @@ if (slider) {
 
     function scheduleAutoplay() {
         window.clearTimeout(timer);
-        if (!visible || document.hidden || pointerOver || hasFocus || reducedMotion.matches) return;
+        if (!visible || document.hidden || pointerOver || hasFocus || manualMode()) return;
 
         slides[(active + 1) % slides.length].querySelector("img").loading = "eager";
         timer = window.setTimeout(() => {
@@ -76,11 +89,14 @@ if (slider) {
     document.addEventListener("clinic-audience-change", () => {
         active = 0;
         showSlide(0);
+        if (manualMode()) track.scrollLeft = 0;
         scheduleAutoplay();
     });
 
     function updateMotionPreference() {
-        if (reducedMotion.matches && runningAnimations.length) showSlide(0);
+        slider.toggleAttribute("data-manual", manualMode());
+        showSlide(0);
+        track.scrollLeft = 0;
         scheduleAutoplay();
     }
 
@@ -93,6 +109,7 @@ if (slider) {
     }
 
     reducedMotion.addEventListener("change", updateMotionPreference);
+    hasHover.addEventListener("change", updateMotionPreference);
     updateMotionPreference();
 }
 

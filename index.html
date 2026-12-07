@@ -53,7 +53,6 @@
     <link rel="stylesheet" href="styles/patient-experience.css" />
     <link rel="stylesheet" href="styles/experience-polish.css" />
     <link rel="stylesheet" href="styles/home-hero.css" />
-    <link rel="preload" href="assets/fonts/comfortaa-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <!-- metadata:start -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
@@ -83,7 +82,7 @@
               <span class="brand-name">Апельсин</span>
               <span class="brand-caption">стоматология</span>
             </a>
-            <a class="nav-address" href="pages/contact.html" aria-label="Часы работы клиники и контакты"><span class="nav-hours">Пн–Пт <span class="nav-time-range">9–21</span> · Сб–Вс <span class="nav-time-range">10–19</span></span></a>
+            <a class="nav-address" href="pages/contact.html" aria-label="Часы работы клиники и контакты"><span class="nav-hours"><span class="nav-time-range">Пн–Пт 9–21</span> <span class="nav-time-range">Сб–Вс 10–19</span></span></a>
           </div>
           <div class="navlinks">
             <a href="pages/services.html">Услуги</a>
@@ -120,7 +119,7 @@
                 aria-label="Позвонить для консультации в Апельсин"
               >
                 <span>Позвонить для консультации</span>
-                <b class="icon-arrow" aria-hidden="true"></b>
+                <span class="phone-symbol" aria-hidden="true"></span>
               </a>
               <a class="hero-cost-link" data-audience-prices href="pages/prices.html?direction=diagnostics#prices">
                 <!-- prices:hero-visit:start -->
@@ -137,6 +136,10 @@
         </div>
       </header>
       <main id="main-content" tabindex="-1">
+        <aside class="panel home-pain-note" aria-labelledby="pain-note-title">
+          <h2 id="pain-note-title">Болит зуб?</h2>
+          <a class="content-link" href="tel:+74991853333">Уточнить ближайшее время приёма</a>
+        </aside>
         <!-- Услуги и цены по направлениям -->
         <section class="panel section" id="services">
           <div class="section-head">
@@ -281,141 +284,12 @@
             <a class="content-link" href="tel:+74991853333">Задать вопрос о детском приёме</a>
           </div>
         </section>
-        <!-- Команда клиники -->
-        <section class="panel team" id="team">
-          <div class="teamhead">
-            <h2>Врачи клиники</h2>
-          </div>
-          <p class="team-intro">Выберите специалиста по направлению лечения.</p>
-          <nav class="popular-services team-specialties" aria-label="Выбрать специализацию">
-            <a href="pages/doctors.html#therapists">Терапевты</a>
-            <a href="pages/doctors.html#orthodontists">Ортодонты</a>
-            <a href="pages/doctors.html#surgeons">Хирург</a>
-          </nav>
-          <div class="teamgrid">
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#chukarinasa">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/chukarinasa.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Чукарина Светлана Александровна</div>
-                <div class="doctor-role">Главный врач · стоматолог-хирург</div>
-                <div class="doctor-fact">Образование: МГМСУ, 2003</div>
-              </a>
-            </article>
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#shishkinasv">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/shishkinasv.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Шишкина Светлана Викторовна</div>
-                <div class="doctor-role">Стоматолог-терапевт</div>
-                <div class="doctor-fact">Стаж более 20 лет</div>
-              </a>
-            </article>
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#zvezdinayud">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/zvezdinayud.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Звездина Юлия Дмитриевна</div>
-                <div class="doctor-role">Ортодонт · стоматолог</div>
-                <div class="doctor-fact">Обучение ортодонтии: 2012, 2016</div>
-              </a>
-            </article>
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#kiselevaav">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/kiselevaav.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Киселева Алина Владимировна</div>
-                <div class="doctor-role">Ортодонт · стоматолог</div>
-                <div class="doctor-fact">Ординатура по ортодонтии, 2008</div>
-              </a>
-            </article>
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#vorobjovagv">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/vorobjovagv.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Воробьёва Галина Валерьевна</div>
-                <div class="doctor-role">Стоматолог-терапевт</div>
-                <div class="doctor-fact">Образование: ТГМА, 1998</div>
-              </a>
-            </article>
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#baevaaa">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/baevaaa.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Баева Анна Александровна</div>
-                <div class="doctor-role">Стоматолог-терапевт</div>
-                <div class="doctor-fact">Стаж более 14 лет</div>
-              </a>
-            </article>
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#semaginaia">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/semaginaia.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Семагина Ирина Алексеевна</div>
-                <div class="doctor-role">Стоматолог-терапевт</div>
-                <div class="doctor-fact">Стаж более 15 лет</div>
-              </a>
-            </article>
-            <article>
-              <a class="doctor-card-link" href="pages/doctors.html#mukhinvv">
-                <div class="doctor-photo">
-                  <img class="doctor-portrait" src="assets/doctors/mukhinvv.webp"
-                      alt="" width="350" height="350" loading="lazy" decoding="async" />
-                </div>
-                <div class="doctor-name">Мухин Вячеслав Викторович</div>
-                <div class="doctor-role">Стоматолог-терапевт</div>
-                <div class="doctor-fact">Высшая категория</div>
-              </a>
-            </article>
-          </div>
-          <div class="team-cta">
-            <a href="pages/doctors.html">Все врачи и их опыт <b class="icon-arrow" aria-hidden="true"></b></a>
-          </div>
-        </section>
-        <!-- Расположение клиники -->
-        <section class="panel location-feature" id="clinic">
-          <div class="loc-copy">
-            <h2>Наша клиника на&nbsp;Тайнинской</h2>
-            <p>Посмотрите кабинеты, детскую зону и вход со стороны Тайнинской улицы.</p>
-            <dl class="clinic-hours" aria-label="Часы работы клиники">
-              <div><dt>Пн–Пт</dt><dd>09:00–21:00</dd></div>
-              <div><dt>Сб–Вс</dt><dd>10:00–19:00</dd></div>
-            </dl>
-            <a class="locbutton" href="pages/clinic.html">
-              Посмотреть клинику
-              <b class="icon-arrow" aria-hidden="true"></b>
-            </a>
-          </div>
-          <div class="orange-wrap">
-            <div class="orange-scene" aria-hidden="true">
-              <img class="orange-slice" src="assets/illustrations/orange-cross-section.svg" alt="" width="1000" height="1000" />
-              <div class="bubble b1"></div>
-              <div class="bubble b2"></div>
-              <div class="bubble b3"></div>
-              <div class="bubble b4"></div>
-            </div>
-          </div>
-        </section>
         <!-- Прайс-лист -->
         <section class="panel price-section" id="prices">
           <div class="price-intro">
             <h2>Цены</h2>
             <p>
-              Цены на первичный приём и снимки. Стоимость лечения зависит от процедуры.
+              Первичный приём и диагностика. Примеры лечения есть в полном прайсе.
             </p>
             <a class="locbutton" href="pages/prices.html">
               Открыть полный прайс
@@ -453,9 +327,6 @@
                 <!-- prices:preview:end -->
               </tbody>
             </table>
-            <div class="price-note">
-              Стоимость лечения зависит от процедуры. Администратор поможет уточнить цену.
-            </div>
           </div>
         </section>
         <template id="child-price-preview">
@@ -557,68 +428,151 @@
     </figcaption>
   </figure>
 </template>
+        <!-- Команда клиники -->
+        <section class="panel team" id="team">
+          <div class="teamhead">
+            <h2>Врачи клиники</h2>
+          </div>
+          <p class="team-intro">Выберите специалиста по направлению лечения.</p>
+          <nav class="popular-services team-specialties" aria-label="Выбрать специализацию">
+            <a href="pages/doctors.html#therapists">Терапевты</a>
+            <a href="pages/doctors.html#orthodontists">Ортодонты</a>
+            <a href="pages/doctors.html#surgeons">Хирург</a>
+          </nav>
+          <div class="teamgrid">
+            <article>
+              <a class="doctor-card-link" href="pages/doctors.html#chukarinasa">
+                <div class="doctor-photo">
+                  <img class="doctor-portrait" src="assets/doctors/chukarinasa.webp"
+                      alt="" width="350" height="350" loading="lazy" decoding="async" />
+                </div>
+                <div class="doctor-name">Чукарина Светлана Александровна</div>
+                <div class="doctor-role">Главный врач · стоматолог-хирург</div>
+                <div class="doctor-fact">Образование: МГМСУ, 2003</div>
+              </a>
+            </article>
+            <article>
+              <a class="doctor-card-link" href="pages/doctors.html#shishkinasv">
+                <div class="doctor-photo">
+                  <img class="doctor-portrait" src="assets/doctors/shishkinasv.webp"
+                      alt="" width="350" height="350" loading="lazy" decoding="async" />
+                </div>
+                <div class="doctor-name">Шишкина Светлана Викторовна</div>
+                <div class="doctor-role">Стоматолог-терапевт</div>
+                <div class="doctor-fact">Стаж более 20 лет</div>
+              </a>
+            </article>
+            <article>
+              <a class="doctor-card-link" href="pages/doctors.html#kiselevaav">
+                <div class="doctor-photo">
+                  <img class="doctor-portrait" src="assets/doctors/kiselevaav.webp"
+                      alt="" width="350" height="350" loading="lazy" decoding="async" />
+                </div>
+                <div class="doctor-name">Киселева Алина Владимировна</div>
+                <div class="doctor-role">Ортодонт · стоматолог</div>
+                <div class="doctor-fact">Стаж более 12 лет</div>
+              </a>
+            </article>
+            <article>
+              <a class="doctor-card-link" href="pages/doctors.html#mukhinvv">
+                <div class="doctor-photo">
+                  <img class="doctor-portrait" src="assets/doctors/mukhinvv.webp"
+                      alt="" width="350" height="350" loading="lazy" decoding="async" />
+                </div>
+                <div class="doctor-name">Мухин Вячеслав Викторович</div>
+                <div class="doctor-role">Стоматолог-терапевт</div>
+                <div class="doctor-fact">Высшая категория</div>
+              </a>
+            </article>
+          </div>
+          <div class="team-cta">
+            <a href="pages/doctors.html">Все врачи и их опыт <b class="icon-arrow" aria-hidden="true"></b></a>
+          </div>
+        </section>
+        <!-- Расположение клиники -->
+        <section class="panel location-feature" id="clinic">
+          <div class="loc-copy">
+            <h2>Наша клиника на&nbsp;Тайнинской</h2>
+            <p>Посмотрите кабинеты, детскую зону и вход со стороны Тайнинской улицы.</p>
+            <dl class="clinic-hours" aria-label="Часы работы клиники">
+              <div><dt>Пн–Пт</dt><dd>09:00–21:00</dd></div>
+              <div><dt>Сб–Вс</dt><dd>10:00–19:00</dd></div>
+            </dl>
+            <a class="locbutton" href="pages/clinic.html">
+              Посмотреть клинику
+              <b class="icon-arrow" aria-hidden="true"></b>
+            </a>
+          </div>
+          <div class="orange-wrap">
+            <div class="orange-scene" aria-hidden="true">
+              <img class="orange-slice" src="assets/illustrations/orange-cross-section.svg" alt="" width="1000" height="1000" />
+              <div class="bubble b1"></div>
+              <div class="bubble b2"></div>
+              <div class="bubble b3"></div>
+              <div class="bubble b4"></div>
+            </div>
+          </div>
+        </section>
         <!-- Первый визит -->
         <section class="panel section care-section" id="visit-intro">
           <h2>Первый визит начинается с ваших вопросов</h2>
           <p>Что будет на приёме, когда обсуждать стоимость и как рассказать врачу о тревоге — подготовьтесь заранее.</p>
           <div class="care-actions"><a class="locbutton" href="pages/first-visit.html">Подготовиться к первому визиту</a><a class="content-link" href="pages/prices.html#examples">Примеры стоимости</a></div>
         </section>
-        <!-- Связь с администратором -->
-        <section class="panel contact-callout contact-callout--booking" id="booking" aria-labelledby="booking-title">
-  <div>
-    <h2 id="booking-title">Запишитесь на консультацию</h2>
-    <p data-booking-description>Позвоните администратору: уточните специалиста, стоимость консультации и удобное время. Не обязательно заранее выбирать процедуру.</p>
-    <p class="selected-doctor" id="selected-doctor" hidden></p>
-  </div>
-  <div class="contact-callout__actions">
-    <a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a>
-    <a class="content-link" id="booking-email" href="mailto:info@stomatologiya-apelsin.ru?subject=Запись%20на%20приём">Написать на электронную почту</a>
-    <a class="content-link" href="pages/first-visit.html">Что уточнить перед визитом</a>
-  </div>
-</section>
-        <!-- Контакты и маршрут -->
-        <section class="panel contacts" id="contacts">
-          <div class="contact-info">
-            <h2>Как нас найти</h2>
-            <div class="contact-item">
-              <span class="micro">Адрес</span>
-              <strong>Москва, Тайнинская улица, 17, корпус 1</strong>
-            </div>
-            <div class="contact-item">
-              <span class="micro">Метро</span>
-              <strong>Медведково · Бабушкинская</strong>
-            </div>
-            <div class="contact-item">
-              <span class="micro">Телефон</span>
-              <a href="tel:+74991853333">+7 (499) 185-33-33</a>
-            </div>
-            <div class="contact-item">
-              <span class="micro">Электронная почта</span>
-              <a href="mailto:info@stomatologiya-apelsin.ru">info@stomatologiya-apelsin.ru</a>
-            </div>
-            <div class="contact-item">
-              <span class="micro">Часы работы</span>
-              <strong>Пн–Пт 09:00–21:00<br />Сб–Вс 10:00–19:00</strong>
-            </div>
-          </div>
-          <div class="contact-media">
-            <div class="map-card map-card--yandex">
-              <iframe
-                title="Яндекс Карты: стоматология Апельсин, Тайнинская улица, 17, корпус 1"
-                src="https://yandex.ru/map-widget/v1/?ll=37.68524%2C55.885121&amp;z=17&amp;pt=37.68524%2C55.885121%2Cpm2rdl"
-                loading="lazy"
-                allowfullscreen
-              ></iframe>
-              <a class="map-link" href="https://yandex.ru/maps/org/semeynaya_stomatologiya_apelsin/1796694882/"
-                  target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах <span class="icon-arrow" aria-hidden="true"></span></a>
+        <!-- Запись, адрес и фото входа -->
+        <section class="panel subpage-section contact-section home-contact" id="contacts">
+          <div class="contact-layout">
+            <div class="contact-primary" id="booking" aria-labelledby="booking-title">
+              <h2 id="booking-title">Запишитесь на консультацию</h2>
+              <p data-booking-description>Администратор поможет выбрать специалиста и время приёма.</p>
+              <p class="selected-doctor" id="selected-doctor" hidden></p>
+              <p class="contact-address">Москва, Тайнинская улица, 17, корпус 1</p>
+              <p class="contact-metro">Медведково · Бабушкинская</p>
+              <div class="contact-actions">
+                <a class="locbutton" href="tel:+74991853333" aria-label="Позвонить в клинику: +7 (499) 185-33-33">+7 (499) 185-33-33</a>
+                <a class="all-link" href="pages/contact.html">Контакты и маршрут <b class="icon-arrow" aria-hidden="true"></b></a>
+              </div>
+              <div class="contact-secondary-actions">
+                <button class="text-action" type="button" data-copy-phone hidden>Скопировать номер</button>
+                <a class="content-link" id="booking-email" href="mailto:info@stomatologiya-apelsin.ru?subject=Запись%20на%20приём">Написать на почту</a>
+                <span class="copy-phone-status" role="status"></span>
+              </div>
             </div>
             <figure class="contact-entrance">
               <img src="assets/clinic/gallery-16.webp" alt="Вход в клинику со стороны Тайнинской улицы"
-                  loading="lazy" decoding="async" width="960" height="640" />
-              <figcaption>Вход в клинику</figcaption>
+                   loading="lazy" decoding="async" width="960" height="640" />
+              <figcaption>Вход в клинику со стороны Тайнинской улицы</figcaption>
             </figure>
           </div>
         </section>
+<!-- contact-request:start -->
+<section class="panel callback-section" id="request" aria-labelledby="request-title" hidden>
+  <div data-callback-intro hidden>
+    <h2>Оставьте номер для обратного звонка</h2>
+    <p>Администратор свяжется с вами, чтобы уточнить специалиста и время консультации.</p>
+    <a class="content-link" href="tel:+74991853333">Позвонить: +7 (499) 185-33-33</a>
+  </div>
+  <form class="callback-form" data-callback-form action="/api/callback" method="post" novalidate hidden>
+    <div class="callback-field">
+      <label for="callback-name">ФИО</label>
+      <input id="callback-name" name="name" autocomplete="name" maxlength="80" minlength="2" required aria-describedby="callback-name-error" />
+      <p class="field-error" id="callback-name-error" hidden></p>
+    </div>
+    <div class="callback-field">
+      <label for="callback-phone">Номер телефона</label>
+      <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="Например, +7 999 123-45-67" required aria-describedby="callback-phone-error" />
+      <p class="field-error" id="callback-phone-error" hidden></p>
+    </div>
+    <div class="callback-consent">
+      <label><input type="checkbox" name="consent" required aria-describedby="callback-consent-error" /><span>Даю <a href="pages/personal-data-consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для обратного звонка.</span></label>
+      <p class="field-error" id="callback-consent-error" hidden></p>
+    </div>
+    <p class="callback-policy"><a href="pages/privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+    <button class="locbutton" type="submit">Оставить заявку</button>
+    <p class="callback-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+  </form>
+</section>
+<!-- contact-request:end -->
       </main>
       <!-- Нижняя навигация -->
       <footer class="panel footer">
@@ -643,12 +597,8 @@
           <div class="foot-col">
             <div class="micro">Контакты</div>
             <a href="tel:+74991853333">+7 (499) 185-33-33</a>
-            <a href="mailto:info@stomatologiya-apelsin.ru">Электронная почта</a>
             <a href="https://vk.com/apelstom">ВКонтакте</a>
             <span>Москва, Тайнинская улица, 17, корпус 1</span>
-            <span>м. Медведково, Бабушкинская</span>
-            <span>Пн–Пт: 09:00–21:00</span>
-            <span>Сб, Вс: 10:00–19:00</span>
           </div>
           <div class="foot-col">
             <div class="micro">Информация</div>
@@ -689,5 +639,7 @@
     <script src="scripts/home-audience.js" defer></script>
     <script src="scripts/home.js?v=hover-pause" defer></script>
     <script src="scripts/interactions.js" defer></script>
+    <script src="scripts/contact.js" defer></script>
+    <script src="scripts/callback.js" defer></script>
   </body>
 </html>

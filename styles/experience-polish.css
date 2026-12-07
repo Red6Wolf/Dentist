@@ -99,7 +99,7 @@ a.content-link:active {
 }
 .nav .brand-caption {
     margin: 0;
-    font: 500 13px/1.2 var(--sans);
+    font: 550 14px/1.2 var(--sans);
     letter-spacing: .01em;
     text-transform: none;
     transition: none;
