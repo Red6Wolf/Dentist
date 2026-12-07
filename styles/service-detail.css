@@ -13,22 +13,6 @@
     letter-spacing: -.03em;
 }
 
-.service-intro__heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 96px;
-    gap: 32px;
-    align-items: center;
-}
-
-.service-intro__image {
-    width: 96px;
-    height: 96px;
-    border-radius: 16px;
-    background-image: url("../assets/services/directions-atlas.webp");
-    background-size: 500% 200%;
-    background-repeat: no-repeat;
-}
-
 .service-intro .subpage-lead {
     max-width: 60ch;
     margin: 0;
@@ -129,6 +113,48 @@
     line-height: 1.65;
 }
 
+/* Иллюстрация сопровождает пояснение к услуге. */
+.service-page #service-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 30%, 340px);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+}
+.service-page #service-about > :not(.service-art) {
+    grid-column: 1;
+}
+.service-page #service-about > .service-art {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+}
+.service-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+.service-art figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+@media (max-width: 760px) {
+    .service-page #service-about {
+        display: block;
+    }
+    .service-page #service-about > .service-art {
+        width: min(100%, 360px);
+        margin: 24px auto 0;
+    }
+    .service-art img {
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+}
+
 .service-questions {
     padding-left: 22px;
     line-height: 1.65;
@@ -187,21 +213,7 @@
 }
 
 @media (max-width: 700px) {
-    .service-intro__heading {
-        grid-template-columns: minmax(0, 1fr) 64px;
-        gap: 16px;
-    }
-
-    .service-intro__image {
-        width: 64px;
-        height: 64px;
-        align-self: start;
-        margin-top: 24px;
-        border-radius: 12px;
-    }
-
     .service-intro h1 {
-        grid-column: 1 / -1;
         overflow-wrap: anywhere;
     }
 

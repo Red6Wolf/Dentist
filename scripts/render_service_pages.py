@@ -86,6 +86,18 @@ def service_image_content(direction, title):
     )
 
 
+
+def service_illustration(direction, title, filename, indent):
+    alt, note = service_image_content(direction, title)
+    lines = [
+        '<figure class="service-art">',
+        f'  <img src="../assets/services/{filename}" width="1024" height="1024" alt="{alt}" loading="lazy" decoding="async" />',
+        f'  <figcaption>{note}</figcaption>',
+        '</figure>',
+    ]
+    return "\n".join(indent + line for line in lines)
+
+
 def render(check=False):
     catalogue_path = ROOT / "pages/services.html"
     catalogue = catalogue_path.read_text()
@@ -123,29 +135,20 @@ def render(check=False):
         slug = item["slug"]
         direction = item["direction"]
         title = escape(item["title"])
-        image_alt, image_note = service_image_content(direction, title)
         doctor_target = "doctors.html" + ("#" + item["doctors"] if item["doctors"] else "")
         questions = item["questions"]
         questions_html = "\n".join(f'<li>{escape(question)}</li>' for question in questions)
         body = f'''<section class="panel subpage-section service-intro">
   {breadcrumbs(item["title"], direction)}
-  <div class="service-intro__heading">
-    <div>
-      <h1>{title}</h1>
-      <p class="subpage-lead">{escape(item["lead"])}</p>
-      <p class="service-context" data-service-context hidden></p>
-      <p class="service-price-preview" data-service-price-preview hidden>
-        <span data-price-name></span> <strong data-price-amount></strong>
-      </p>
-      <div class="care-actions">
-        <a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a>
-        <a class="service-price-link" href="#service-cost">Посмотреть стоимость</a>
-      </div>
-    </div>
-    <figure class="service-art">
-      <img class="service-intro__image" src="../assets/services/{images[direction]}" width="1024" height="1024" alt="{image_alt}" decoding="async" />
-      <figcaption>{image_note}</figcaption>
-    </figure>
+  <h1>{title}</h1>
+  <p class="subpage-lead">{escape(item["lead"])}</p>
+  <p class="service-context" data-service-context hidden></p>
+  <p class="service-price-preview" data-service-price-preview hidden>
+    <span data-price-name></span> <strong data-price-amount></strong>
+  </p>
+  <div class="care-actions">
+    <a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a>
+    <a class="service-price-link" href="#service-cost">Посмотреть стоимость</a>
   </div>
 </section>
 <nav class="service-section-nav" aria-label="На странице услуги">
@@ -156,6 +159,7 @@ def render(check=False):
     <h2 id="service-about-title">Что обсудить с врачом</h2>
     <p>{escape(item["about"])}</p>
     <ul class="service-questions">{questions_html}</ul>
+{service_illustration(direction, title, images[direction], "    ")}
   </section>
   <section id="service-steps" aria-labelledby="service-steps-title">
     <h2 id="service-steps-title">От вопроса к понятному плану</h2>
@@ -215,7 +219,6 @@ def render(check=False):
         "orthodontics.html": ("ortho", "Исправление прикуса", "orthodontists"),
     }
     for page, (direction, title, specialty) in legacy.items():
-        image_alt, image_note = service_image_content(direction, title)
         path = ROOT / "pages" / page
         content = path.read_text()
         content = re.sub(r'\s*<!-- consultation:start -->.*?<!-- consultation:end -->', '', content, flags=re.S)
@@ -229,27 +232,25 @@ def render(check=False):
         lead = re.search(r'<p class="subpage-lead">(.*?)</p>', intro[0], re.S)[1].strip()
         new_intro = f'''<section class="panel subpage-section service-intro">
   {breadcrumbs(title, direction)}
-  <div class="service-intro__heading">
-    <div>
-      <h1>{title}</h1>
-      <p class="subpage-lead">{lead}</p>
-      <p class="service-context" data-service-context hidden></p>
-      <p class="service-price-preview" data-service-price-preview hidden>
-        <span data-price-name></span> <strong data-price-amount></strong>
-      </p>
-      <div class="care-actions"><a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a><a class="service-price-link" href="#service-cost">Посмотреть стоимость</a></div>
-    </div>
-    <figure class="service-art">
-      <img class="service-intro__image" src="../assets/services/{images[direction]}" width="1024" height="1024" alt="{image_alt}" decoding="async" />
-      <figcaption>{image_note}</figcaption>
-    </figure>
-  </div>
+  <h1>{title}</h1>
+  <p class="subpage-lead">{lead}</p>
+  <p class="service-context" data-service-context hidden></p>
+  <p class="service-price-preview" data-service-price-preview hidden>
+    <span data-price-name></span> <strong data-price-amount></strong>
+  </p>
+  <div class="care-actions"><a class="locbutton" href="tel:+74991853333">Позвонить для консультации</a><a class="service-price-link" href="#service-cost">Посмотреть стоимость</a></div>
 </section>'''
         content = content[:intro.start()] + new_intro + content[intro.end():]
         content = re.sub(r'\s*<nav class="service-section-nav".*?</nav>', '', content, flags=re.S)
         content = content.replace(new_intro, new_intro + '\n<nav class="service-section-nav" aria-label="На странице услуги"><a href="#service-about">Об услуге</a><a href="#service-cost">Стоимость</a><a href="#service-doctors">Специалисты</a><a href="#first-visit">Перед визитом</a></nav>', 1)
         content = content.replace('<section class="panel subpage-section care-section" id="service-about">', '<section class="panel subpage-section care-section">')
         content = content.replace('<section class="panel subpage-section care-section">', '<section class="panel subpage-section care-section" id="service-about">', 1)
+        about = re.search(r'<section class="panel subpage-section care-section" id="service-about">.*?</section>', content, re.S)
+        about_markup = re.sub(r'\n[ \t]*<figure class="service-art">.*?</figure>', '', about[0], flags=re.S)
+        illustration = service_illustration(direction, title, images[direction], "          ")
+        closing = "\n        </section>"
+        about_markup = about_markup.replace(closing, "\n" + illustration + closing)
+        content = content[:about.start()] + about_markup + content[about.end():]
         content = content.replace('<h2 id="service-cost">', '<h2>')
         cost = re.search(r'<section class="panel subpage-section care-section">\s*<h2>\s*Стоимость и её состав', content)
         if cost:

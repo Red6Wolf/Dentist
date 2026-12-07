@@ -157,7 +157,7 @@ details {
 .nav-expand::after {
     transition: transform var(--duration-control) var(--ease-out);
 }
-/* На телефоне текст и действия идут перед иллюстрацией. */
+/* Страницы врачей и услуг на телефоне. */
 @media (max-width: 700px) {
     .doctors-intro {
         grid-template-columns: minmax(0, 1fr);
@@ -171,21 +171,6 @@ details {
     }
     .doctors-child-note {
         margin-bottom: 24px;
-    }
-    .service-page .service-intro__heading {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-    }
-    .service-page .service-art {
-        width: 100%;
-    }
-    .service-page .service-intro__image {
-        aspect-ratio: 5 / 4;
-        margin: 0;
-    }
-    .service-page .service-art figcaption {
-        font-size: 13px;
-        line-height: 1.5;
     }
     .service-page .service-intro .care-actions {
         grid-template-columns: minmax(0, 1fr);
