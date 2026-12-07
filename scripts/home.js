@@ -112,27 +112,23 @@ const familyHero = document.querySelector(".hero--family");
 if (familyHero) {
     const audienceSwitch = familyHero.querySelector(".audience-switch");
     const buttons = [...audienceSwitch.querySelectorAll("button")];
-    const title = familyHero.querySelector("[data-audience-title]");
     const description = familyHero.querySelector("[data-audience-description]");
     const image = familyHero.querySelector("[data-audience-image]");
-    const serviceLink = familyHero.querySelector("[data-audience-services]");
     const priceLink = familyHero.querySelector("[data-audience-prices]");
+    const priceLabels = [...priceLink.querySelectorAll("[data-hero-visit]")];
+    const defaultDescription = description.textContent;
     const scenes = {
         adult: {
-            title: "Стоматология", audienceLine: "для взрослых.", emphasis: "Рядом с вами.",
             description: "Лечение, гигиена и восстановление зубов. План и стоимость обсудите с врачом.",
             image: "assets/clinic/hero-adult-v3.webp", width: 1672, height: 941,
             alt: "Сюжетная иллюстрация: пациентка беседует со стоматологом",
-            link: "pages/services.html?audience=adult", linkText: "Услуги для взрослых",
-            prices: "pages/prices.html"
+            prices: "pages/prices.html?direction=diagnostics#prices"
         },
         child: {
-            title: "Стоматология", audienceLine: "для детей.", emphasis: "Рядом с вами.",
             description: "Осмотр, профилактика и лечение молочных зубов. Возраст приёма уточните при записи.",
             image: "assets/clinic/hero-child-v3.webp", width: 1672, height: 941,
             alt: "Сюжетная иллюстрация: ребёнок с мамой знакомится со стоматологом",
-            link: "pages/services.html?audience=child", linkText: "Услуги для детей",
-            prices: "pages/prices.html?direction=children"
+            prices: "pages/prices.html?direction=children#prices"
         }
     };
     let descriptionMeasure = '';
@@ -153,8 +149,8 @@ if (familyHero) {
         });
         description.after(probe);
         let height = 0;
-        for (const scene of Object.values(scenes)) {
-            probe.textContent = scene.description;
+        for (const text of [defaultDescription, ...Object.values(scenes).map(scene => scene.description)]) {
+            probe.textContent = text;
             height = Math.max(height, probe.getBoundingClientRect().height);
         }
         probe.remove();
@@ -168,29 +164,28 @@ if (familyHero) {
     let audienceAnimation = [];
     function showAudience(audience, updateAddress = false, animate = false) {
         const enteringOpacity = audienceAnimation.some(animation => animation.playState === 'running')
-            ? getComputedStyle(title).opacity
+            ? getComputedStyle(description).opacity
             : .4;
         for (const animation of audienceAnimation) animation.cancel();
         audienceAnimation = [];
-        const key = audience === "child" ? "child" : "adult";
+        const choice = audience === "child" || audience === "adult" ? audience : null;
+        const key = choice || "adult";
         const scene = scenes[key];
         familyHero.dataset.audience = key;
         window.updateHomeAudience?.(key);
-        buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.audience === key)));
-        const emphasis = document.createElement("span");
-        emphasis.textContent = scene.emphasis;
-        title.replaceChildren(document.createTextNode(scene.title), document.createElement("br"), document.createTextNode(scene.audienceLine), document.createElement("br"), emphasis);
-        description.textContent = scene.description;
+        buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.audience === choice)));
+        description.textContent = choice ? scene.description : defaultDescription;
         alignAudienceDescriptions();
         image.src = scene.image;
         image.width = scene.width;
         image.height = scene.height;
         image.alt = scene.alt;
-        serviceLink.href = scene.link;
-        serviceLink.firstChild.textContent = scene.linkText + " ";
+        priceLabels.forEach(label => {
+            label.hidden = label.dataset.heroVisit !== key;
+        });
         priceLink.href = scene.prices;
         if (animate && !reducedMotion.matches) {
-            for (const element of [title, description, image]) {
+            for (const element of [description, image]) {
                 audienceAnimation.push(element.animate(
                     [{ opacity: enteringOpacity }, { opacity: 1 }],
                     { duration: 220, easing: "cubic-bezier(.23, 1, .32, 1)" }

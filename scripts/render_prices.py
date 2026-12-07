@@ -225,7 +225,15 @@ def main():
         f'<tr>\n  <td>{escape(entry["name"])}</td>\n  <td>{escape(rows[entry["id"]]["price"])}</td>\n</tr>'
         for entry in data["preview"]
     )
+    hero_visit_labels = "\n".join(
+        f'<span data-hero-visit="{audience}"{hidden}>{label} — <strong>{escape(rows[key]["price"])}</strong></span>'
+        for audience, hidden, label, key in (
+            ("adult", "", "Первичный приём терапевта", "p01-01"),
+            ("child", " hidden", "Первичный приём детского стоматолога", "p01-03"),
+        )
+    )
     results = [
+        update("index.html", "hero-visit", hero_visit_labels, args.check),
         update("pages/services.html", "procedures", procedure_index(groups), args.check),
         update("index.html", "preview", preview, args.check),
         update("index.html", "child-preview", "\n".join(

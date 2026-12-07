@@ -93,13 +93,13 @@
     display: inline-flex;
     gap: 4px;
     padding: 4px;
-    margin: 0 0 26px;
+    margin: 16px 0 0;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--surface-raised);
 }
 .hero--family .audience-switch button {
-    min-height: 42px;
+    min-height: 44px;
     padding: 10px 22px;
     font: 500 14px/1.5 'Manrope', var(--sans);
     color: var(--muted);
@@ -128,10 +128,9 @@
 }
 .hero--family .hero-family-copy .hero-description {
     max-width: 440px;
-    min-height: 3.6em;
     margin: 0;
     color: var(--muted);
-    font: 400 16px/1.8 'Manrope', var(--sans);
+    font: 400 16px/1.6 'Manrope', var(--sans);
 }
 .hero--family .hero-primary-actions {
     display: flex;
@@ -172,38 +171,26 @@
     text-decoration-thickness: 1px;
     transition: color 160ms ease, text-decoration-thickness 160ms ease;
 }
-.hero-consultation .icon-arrow,
-.hero-catalogue-link .icon-arrow {
+.hero-cost-link strong {
+    white-space: nowrap;
+}
+.hero-consultation .icon-arrow {
     flex: 0 0 auto;
     transform: rotate(45deg);
 }
-.hero--family .hero-family-info {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 24px;
-    align-items: center;
-    width: 94vw;
-    margin: 0 auto;
-    padding: 24px 0 28px;
-    border-bottom: 1px solid var(--line);
-}
-.hero-address-link {
+.hero--family .hero-address-link {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    min-width: 0;
-}
-.hero-family-info span {
-    font-size: 13px;
-    line-height: 1.6;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 6px;
     color: var(--muted);
-}
-.hero-family-info strong {
     font-size: 14px;
-    line-height: 1.6;
-    font-weight: 500;
+    line-height: 1.5;
 }
-.hero-address-link .hero-route-label {
+.hero-route-label {
     color: var(--orange-action);
     font-weight: 650;
 }
@@ -212,14 +199,6 @@
     height: 12px;
     margin-left: 4px;
     vertical-align: middle;
-}
-.hero-catalogue-link {
-    display: flex;
-    gap: 18px;
-    align-items: center;
-    min-height: 44px;
-    color: var(--orange-action);
-    font-size: 13px;
 }
 @media (hover: hover) and (pointer: fine) {
     .hero--family .hero-consultation:hover {
@@ -230,8 +209,7 @@
         color: #8f3a05;
         text-decoration-thickness: 2px;
     }
-    .hero-address-link:hover .hero-route-label,
-    .hero-catalogue-link:hover {
+    .hero-address-link:hover .hero-route-label {
         text-decoration: underline;
         text-underline-offset: 4px;
     }
@@ -267,14 +245,8 @@
     .hero--family .hero-family-copy .hero-description {
         font-size: 15px;
     }
-    .hero--family .audience-switch {
-        margin-bottom: 20px;
-    }
     .hero--family .audience-switch button {
         padding-inline: 18px;
-    }
-    .hero--family .hero-family-info {
-        gap: 16px;
     }
 }
 @media (max-width: 760px) {
@@ -327,21 +299,16 @@
     .hero--family .hero-family-copy::after {
         display: none;
     }
-    .hero--family .audience-switch {
-        margin-bottom: 24px;
-    }
     .hero--family .audience-switch button {
         padding-inline: 24px;
     }
     .hero--family .hero-family-copy h1 {
-        min-height: 3.45em;
         font-size: clamp(34px, 7.3vw, 54px);
         line-height: 1.15;
         margin-top: 0;
     }
     .hero--family .hero-family-copy .hero-description {
         max-width: 540px;
-        min-height: 3.6em;
         font-size: 16px;
     }
     .hero--family .hero-primary-actions {
@@ -352,18 +319,6 @@
         width: 100%;
         gap: 14px;
         padding-inline: 16px;
-    }
-    .hero--family .hero-family-info {
-        width: calc(100vw - 40px);
-        grid-template-columns: minmax(0, 1fr) minmax(0, 110px);
-        gap: 20px 14px;
-        padding: 22px 0;
-    }
-    .hero-catalogue-link {
-        grid-column: auto;
-        justify-content: end;
-        font-size: 12px;
-        gap: 8px;
     }
 }
 @media (max-width: 400px) {
@@ -381,9 +336,6 @@
         font-size: 14px;
         gap: 12px;
         padding-inline: 14px;
-    }
-    .hero-catalogue-link {
-        gap: 5px;
     }
 }
 @media (prefers-reduced-motion: reduce) {

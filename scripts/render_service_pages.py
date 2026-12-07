@@ -112,7 +112,8 @@ def render(check=False):
     routes += "window.clinicServiceRoutes = " + json.dumps(services, ensure_ascii=False, indent=4) + ";\n"
     images = json.loads((ROOT / "scripts/service_images.json").read_text())
     routes += "window.clinicServiceImages = " + json.dumps(images, ensure_ascii=False, indent=4) + ";\n"
-    routes += "window.clinicPriceRows = " + json.dumps(rows, ensure_ascii=False, indent=4) + ";\n"
+    public_rows = {key: {"id": key, "name": row["name"], "price": row["price"]} for key, row in rows.items()}
+    routes += "window.clinicPriceRows = " + json.dumps(public_rows, ensure_ascii=False, indent=4) + ";\n"
     results.append(write_file(ROOT / "scripts/service-routes.js", routes, check))
 
     def replace_link(match):

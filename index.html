@@ -105,13 +105,13 @@
             <img data-audience-image src="assets/clinic/hero-adult-v3.webp" width="1672" height="941" alt="Сюжетная иллюстрация: пациентка беседует со стоматологом" fetchpriority="high" decoding="async" />
           </figure>
           <div class="hero-copy hero-family-copy">
+            <div class="hero-message">
+              <h1>Семейная стоматология<br><span>на Тайнинской</span></h1>
+              <p class="hero-description" data-audience-description>Принимаем взрослых и детей. Лечение, гигиена и восстановление зубов.</p>
+            </div>
             <div class="audience-switch" role="group" aria-label="Для кого вы ищете стоматологию" hidden>
               <button type="button" data-audience="child" aria-pressed="false">Детям</button>
-              <button type="button" data-audience="adult" aria-pressed="true">Взрослым</button>
-            </div>
-            <div class="hero-message">
-              <h1 data-audience-title>Стоматология<br>для взрослых.<br><span>Рядом с вами.</span></h1>
-              <p class="hero-description" data-audience-description>Лечение, гигиена и восстановление зубов. План и стоимость обсудите с врачом.</p>
+              <button type="button" data-audience="adult" aria-pressed="false">Взрослым</button>
             </div>
             <div class="hero-primary-actions">
               <a
@@ -122,17 +122,18 @@
                 <span>Позвонить для консультации</span>
                 <b class="icon-arrow" aria-hidden="true"></b>
               </a>
-              <a class="hero-cost-link" data-audience-prices href="pages/prices.html">Узнать стоимость</a>
+              <a class="hero-cost-link" data-audience-prices href="pages/prices.html?direction=diagnostics#prices">
+                <!-- prices:hero-visit:start -->
+                <span data-hero-visit="adult">Первичный приём терапевта — <strong>1 000 ₽</strong></span>
+                <span data-hero-visit="child" hidden>Первичный приём детского стоматолога — <strong>1 000 ₽</strong></span>
+                <!-- prices:hero-visit:end -->
+              </a>
             </div>
+            <a class="hero-address-link" href="pages/contact.html">
+              <span>Москва, Тайнинская, 17к1</span>
+              <span class="hero-route-label">Как добраться <b class="icon-arrow" aria-hidden="true"></b></span>
+            </a>
           </div>
-        </div>
-        <div class="hero-family-info" aria-label="Адрес клиники и каталог услуг">
-          <a class="hero-address-link" href="pages/contact.html">
-            <strong>Москва, Тайнинская, 17к1</strong>
-            <span>Медведково · Бабушкинская</span>
-            <span class="hero-route-label">Как добраться <b class="icon-arrow" aria-hidden="true"></b></span>
-          </a>
-          <a class="hero-catalogue-link" data-audience-services href="pages/services.html?audience=adult">Услуги для взрослых <b class="icon-arrow" aria-hidden="true"></b></a>
         </div>
       </header>
       <main id="main-content" tabindex="-1">
@@ -460,8 +461,8 @@
         <template id="child-price-preview">
           <table><tbody>
             <!-- prices:child-preview:start -->
-            <tr><th scope="row">Прием врача детского стоматолога-терапевта первичный</th><td>1 000 ₽</td></tr>
-            <tr><th scope="row">Прием врача детского стоматолога-терапевта повторный</th><td>800 ₽</td></tr>
+            <tr><th scope="row">Приём врача детского стоматолога-терапевта первичный</th><td>1 000 ₽</td></tr>
+            <tr><th scope="row">Приём врача детского стоматолога-терапевта повторный</th><td>800 ₽</td></tr>
             <tr><th scope="row">Лечение кариеса молочного зуба</th><td>4 050 ₽</td></tr>
             <tr><th scope="row">Удаление подвижного молочного зуба (включая аппликационную анестезию)</th><td>1 950 ₽</td></tr>
             <!-- prices:child-preview:end -->

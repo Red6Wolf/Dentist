@@ -24,7 +24,7 @@ def compare(source):
         raise ValueError("В исходном HTML не найдены позиции с ценами")
     data = json.loads(Path(__file__).with_name("prices.json").read_text())
     rows = [row for group in data["groups"] for section in group["sections"] for row in section["rows"]]
-    current = {normalize_name(row["name"]): row for row in rows}
+    current = {normalize_name(row.get("source_name", row["name"])): row for row in rows}
     old_names = {normalize_name(name) for name, _ in old_rows}
     missing, changed = [], []
     for name, price in old_rows:
@@ -38,7 +38,7 @@ def compare(source):
         "current_positions": len(rows),
         "missing": missing,
         "changed_prices": changed,
-        "current_only": [row["name"] for row in rows if normalize_name(row["name"]) not in old_names],
+        "current_only": [row["name"] for row in rows if normalize_name(row.get("source_name", row["name"])) not in old_names],
     }
 
 
