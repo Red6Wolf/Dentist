@@ -5,16 +5,12 @@ import json
 import re
 from html import escape, unescape
 from pathlib import Path
-from render_shared import breadcrumbs, first_visit, callback_form, head_metadata, render as render_shared
+from render_shared import (
+    DIRECTION_PAGES, breadcrumbs, first_visit, callback_form, head_metadata,
+    service_footer, render as render_shared,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PAGES = {
-    "therapy": "restoration.html", "children": "children-dentistry.html",
-    "hygiene": "dental-hygiene.html", "surgery": "oral-surgery.html",
-    "ortho": "orthodontics.html", "implantology": "implantation.html",
-    "prosthetics": "prosthetics.html", "periodontics": "gum-treatment.html",
-    "aesthetics": "dental-aesthetics.html", "diagnostics": "dental-diagnostics.html",
-}
 SPECIAL_PAGES = {
     "1438": "caries.html", "3740": "root-canals.html", "1442": "root-canals.html",
     "1323": "root-canals.html", "3040": "root-canals.html", "983": "veneers.html",
@@ -30,7 +26,7 @@ def read_services(source):
             services[service_id] = {
                 "name": unescape(name[1].strip()),
                 "direction": direction,
-                "page": SPECIAL_PAGES.get(service_id, DEFAULT_PAGES[direction]),
+                "page": SPECIAL_PAGES.get(service_id, DIRECTION_PAGES[direction]),
                 "prices": [key.strip() for key in prices[1].split(",")] if prices else [],
             }
     expected = len(re.findall(r'<li id="service-\d+"', source))
@@ -111,23 +107,36 @@ def render(check=False):
     routes = "// Маршруты и цены генерируются из каталога и scripts/prices.json.\n"
     routes += "window.clinicServiceRoutes = " + json.dumps(services, ensure_ascii=False, indent=4) + ";\n"
     images = json.loads((ROOT / "scripts/service_images.json").read_text())
+    routes += "window.clinicDirectionPages = " + json.dumps(DIRECTION_PAGES, ensure_ascii=False, indent=4) + ";\n"
     routes += "window.clinicServiceImages = " + json.dumps(images, ensure_ascii=False, indent=4) + ";\n"
     public_rows = {key: {"id": key, "name": row["name"], "price": row["price"]} for key, row in rows.items()}
     routes += "window.clinicPriceRows = " + json.dumps(public_rows, ensure_ascii=False, indent=4) + ";\n"
     results.append(write_file(ROOT / "scripts/service-routes.js", routes, check))
 
-    def replace_link(match):
-        service_id = match[1]
-        body = match[2]
-        href = services[service_id]["page"] + "?service=" + service_id
-        body = re.sub(r'href="[^"]+"', f'href="{href}"', body, count=1)
-        body = re.sub(r'aria-label="[^"]+"', f'aria-label="Подробнее: {escape(services[service_id]["name"], quote=True)}"', body, count=1)
-        body = body.replace('>Показать цены</a>', '>Подробнее</a>').replace('>Уточнить на консультации</a>', '>Подробнее</a>')
-        return f'<li id="service-{service_id}"{body}</li>'
+    def render_service_link(match):
+        indent, service_id, attributes = match.groups()
+        route = services[service_id]
+        href = route["page"] + "?service=" + service_id
+        name = escape(route["name"])
+        lines = [
+            f'<li id="service-{service_id}"{attributes}>',
+            f'    <a class="service-name-link" href="{href}">',
+            f'        <span>{name}</span>',
+            '        <span class="services-chevron" aria-hidden="true"></span>',
+            '    </a>',
+            '</li>',
+        ]
+        return "\n".join(indent + line for line in lines)
 
-    catalogue = re.sub(r'<li id="service-(\d+)"(.*?)</li>', replace_link, catalogue, flags=re.S)
+    catalogue = re.sub(
+        r'^([ ]*)<li id="service-(\d+)"([^>]*)>.*?</li>',
+        render_service_link,
+        catalogue,
+        flags=re.M | re.S,
+    )
     if 'src="../scripts/service-routes.js"' not in catalogue:
         catalogue = catalogue.replace('    <script src="../scripts/services.js', '    <script src="../scripts/service-routes.js" defer></script>\n    <script src="../scripts/services.js')
+    catalogue = service_footer(catalogue, "")
     results.append(write_file(catalogue_path, catalogue, check))
     header = re.search(r'<header class="panel subpage-hero.*?</header>', catalogue, re.S)[0]
     footer = re.search(r'<footer class="panel footer">.*?</footer>', catalogue, re.S)[0]
@@ -269,7 +278,7 @@ def render(check=False):
         if 'src="../scripts/callback.js"' not in content:
             content = content.replace('    <script src="../scripts/navigation.js', '    <script src="../scripts/callback.js" defer></script>\n    <script src="../scripts/navigation.js')
         content = content.replace("Позвонить для записи", "Позвонить для консультации")
-        results.append(write_file(path, head_metadata(content), check))
+        results.append(write_file(path, head_metadata(service_footer(content, "")), check))
     results.append(render_shared(check))
     return all(results)
 

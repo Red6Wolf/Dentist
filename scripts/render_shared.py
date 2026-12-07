@@ -16,6 +16,69 @@ DIRECTIONS = {
 }
 
 
+DIRECTION_PAGES = {
+    "therapy": "restoration.html",
+    "children": "children-dentistry.html",
+    "hygiene": "dental-hygiene.html",
+    "ortho": "orthodontics.html",
+    "implantology": "implantation.html",
+    "prosthetics": "prosthetics.html",
+    "surgery": "oral-surgery.html",
+    "periodontics": "gum-treatment.html",
+    "aesthetics": "dental-aesthetics.html",
+    "diagnostics": "dental-diagnostics.html",
+}
+
+NAV_DIRECTION_DESCRIPTIONS = {
+    "therapy": "Кариес, восстановление, каналы",
+    "children": "Приём и лечение молочных зубов",
+    "hygiene": "Чистка, защита эмали",
+    "ortho": "Брекеты и ортодонтический приём",
+    "implantology": "Восстановление отсутствующих зубов",
+    "prosthetics": "Коронки и съёмные конструкции",
+    "surgery": "Удаление зубов и другие процедуры",
+    "periodontics": "Пародонтологические процедуры",
+    "aesthetics": "Виниры и отбеливание",
+    "diagnostics": "Консультации и снимки",
+}
+FOOTER_DIRECTIONS = ("children", "therapy", "hygiene", "ortho", "implantology", "surgery")
+
+
+def render_navigation(check):
+    path = ROOT / "scripts/navigation.js"
+    source = path.read_text()
+    directions = [
+        json.dumps([DIRECTIONS[key], description, DIRECTION_PAGES[key]], ensure_ascii=False)
+        for key, description in NAV_DIRECTION_DESCRIPTIONS.items()
+    ]
+    markup = "    const directions = [\n" + ",\n".join("        " + row for row in directions) + "\n    ];"
+    result = re.sub(r'^    const directions = \[.*?^    \];', lambda _: markup, source, flags=re.M | re.S)
+    if source == result:
+        return True
+    if check:
+        print(f"Нужно обновить {path.relative_to(ROOT)}")
+        return False
+    path.write_text(result)
+    return True
+
+
+def service_footer(source, prefix):
+    def links(match):
+        links_html = [
+            f'            <a href="{prefix}{DIRECTION_PAGES[key]}">{DIRECTIONS[key]}</a>'
+            for key in FOOTER_DIRECTIONS
+        ]
+        return match[1] + "\n".join(links_html) + "\n" + match[2]
+
+    return re.sub(
+        r'(<div class="micro">Услуги</div>\n).*?(          </div>)',
+        links,
+        source,
+        count=1,
+        flags=re.S,
+    )
+
+
 def breadcrumbs(title, direction=None):
     links = ['<li><a href="../index.html">Главная</a></li>']
     if direction:
@@ -187,7 +250,7 @@ def legal_footer(prefix):
 
 
 def render(check=False):
-    valid = True
+    valid = render_navigation(check)
     for path in [ROOT / "index.html", *sorted((ROOT / "pages").glob("*.html"))]:
         if path.name.startswith("price-"):
             continue
@@ -211,7 +274,7 @@ def render(check=False):
             if title:
                 label = ' '.join(re.sub(r'<[^>]*>', '', title[1]).split())
                 result = re.sub(r'(<main\b[^>]*>)', lambda m: m[0] + '\n' + breadcrumbs(label), result, count=1)
-        result = head_metadata(result)
+        result = head_metadata(service_footer(result, prefix))
         if result != source:
             if check:
                 print(f"Нужно обновить {path.relative_to(ROOT)}")

@@ -33,7 +33,7 @@ const commonSearches = [
     ],
     [
         /^(?:(?:прием|консультация) (?:ребенка|детского стоматолога)|детский (?:прием|стоматолог))$/,
-        /^прием врача детского стоматолога/,
+        /^(?:первичный |повторный )?прием врача детского стоматолога/,
     ],
     [
         /^чистка(?: зуб(?:ов|а)?)?$/,
@@ -48,6 +48,7 @@ function normalizePriceText(value) {
 
 function searchTerms(query) {
     const normalized = normalizePriceText(query)
+        .replace(/синуслифтинг/g, "синус лифтинг")
         .replace(/^(чистка|снимок|отбеливание|отделивание) зуб[а-я]*$/, "$1");
     return normalized.split(/\s+/).filter(Boolean).map((term) => {
         const aliases = priceAliases.find(([prefix]) => prefix.test(term));
@@ -68,7 +69,7 @@ function indexPriceGroup(group) {
         const heading = section.querySelector("[data-price-subgroup]")?.textContent ?? "";
         const rows = [...section.querySelectorAll("[data-price-row]")].map((row) => {
             const name = row.cells[0].textContent.trim();
-            return { element: row, name, normalizedName: normalizePriceText(name), searchText: normalizePriceText(context + " " + heading + " " + name) };
+            return { element: row, name, normalizedName: normalizePriceText(name), searchText: normalizePriceText(context + " " + heading + " " + name + " " + (row.dataset.priceAlias || "")) };
         });
         return { element: section, rows };
     });

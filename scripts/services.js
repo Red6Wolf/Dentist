@@ -33,14 +33,12 @@ if (servicesCatalogue) {
             title: "Исправление прикуса",
             description: "Брекеты, элайнеры, ретейнеры",
             price: "prices.html?direction=ortho",
-            guide: "orthodontics.html",
         },
         {
             id: "implantology",
             title: "Имплантация",
             description: "Восстановление отсутствующих зубов, подготовка",
             price: "prices.html?direction=implantology#p08-01",
-            guide: "implantation.html",
         },
         {
             id: "prosthetics",
@@ -59,7 +57,6 @@ if (servicesCatalogue) {
             title: "Эстетика зубов",
             description: "Виниры, внутриканальное отбеливание",
             price: "prices.html?direction=aesthetics#prices",
-            guide: "veneers.html",
         },
         {
             id: "diagnostics",
@@ -79,8 +76,8 @@ if (servicesCatalogue) {
         ortho: ["service-994", "service-3969", "service-3877"],
         surgery: ["service-993", "service-4040", "service-3876"],
         periodontics: ["service-3730", "service-1287", "service-4110"],
-        aesthetics: ["service-983", "service-990", "service-3041"],
-        diagnostics: ["service-3850", "service-3946", "service-992"],
+        aesthetics: ["service-983", "service-990", "service-1463"],
+        diagnostics: ["service-3850", "service-3946"],
     };
     let audience = 'adult';
     const audiencePicker = document.createElement('div');
@@ -131,6 +128,7 @@ if (servicesCatalogue) {
             directions: procedure.dataset.directions.split(","),
             href: procedure.getAttribute("href"),
             price: procedure.querySelector("b").textContent,
+            alias: procedure.dataset.priceAlias,
             id: procedure.dataset.procedureId,
         });
     }
@@ -142,7 +140,6 @@ if (servicesCatalogue) {
                 name,
                 direction: group.id,
                 directions: [group.id],
-                source: item,
                 id: item.id,
             });
         }
@@ -165,7 +162,11 @@ if (servicesCatalogue) {
         image.decoding = "async";
         const name = document.createElement("h2");
         name.id = "heading-" + direction.id;
-        name.textContent = direction.title;
+        const directionLink = document.createElement("a");
+        directionLink.className = "services-direction-link";
+        directionLink.href = window.clinicDirectionPages[direction.id];
+        directionLink.textContent = direction.title;
+        name.append(directionLink);
         card.setAttribute("aria-labelledby", name.id);
         const description = document.createElement("p");
         description.textContent = direction.description + ".";
@@ -195,7 +196,8 @@ if (servicesCatalogue) {
         }
         const summary = group.querySelector(":scope > summary");
         const remaining = [...group.querySelectorAll('.directory-list > li')].filter(item => !item.hidden && !item.hasAttribute('data-service-overview')).length;
-        const closedSummary = remaining ? 'Другие услуги · ' + remaining : 'Цены и первый визит';
+        group.dataset.remaining = remaining;
+        const closedSummary = remaining ? "Другие услуги · " + remaining : "Другие услуги";
         summary.textContent = closedSummary;
         summary.setAttribute("aria-label", "Все услуги направления «" + direction.title + "»");
         group.classList.add("services-card__details");
@@ -214,31 +216,16 @@ if (servicesCatalogue) {
             const guide = document.createElement("a");
             guide.href = direction.guide;
             guide.className = "content-link";
-            guide.textContent = direction.id === "children" ? "Первый визит с ребёнком" : "Подробнее о лечении";
+            guide.textContent = "Первый визит с ребёнком";
             actions.append(guide);
         }
-        group.append(actions);
-        card.append(heading, imageNote, preview, group);
+        card.append(heading, imageNote, preview, group, actions);
         directory.append(card);
 
         const option = document.createElement("option");
         option.value = direction.id;
         option.textContent = direction.title;
         scope.append(option);
-
-        for (const item of group.querySelectorAll(".directory-list > li")) {
-            const serviceId = item.id.replace("service-", "");
-            const route = window.clinicServiceRoutes[serviceId];
-            const link = document.createElement("a");
-            link.className = "service-name-link";
-            link.href = route.page + "?service=" + serviceId;
-            link.textContent = route.name;
-            const arrow = document.createElement("span");
-            arrow.className = "services-chevron";
-            arrow.setAttribute("aria-hidden", "true");
-            link.append(arrow);
-            item.replaceChildren(link);
-        }
     }
 
     const childGuide = document.createElement('aside');
@@ -267,7 +254,12 @@ if (servicesCatalogue) {
     function resultRow(entry) {
         const item = document.createElement("li");
         item.className = "services-result";
-        const copy = document.createElement("div");
+        const link = document.createElement("a");
+        link.className = "services-result__link";
+        const serviceId = entry.id.replace("service-", "");
+        const route = window.clinicServiceRoutes[serviceId];
+        link.href = entry.price ? entry.href : route.page + "?service=" + serviceId;
+        const copy = document.createElement("span");
         copy.className = "services-result__copy";
         const category = document.createElement("small");
         category.textContent = directionFor(entry.direction).title;
@@ -275,25 +267,24 @@ if (servicesCatalogue) {
         name.dataset.serviceName = "";
         name.textContent = entry.name;
         copy.append(category, name);
-        item.append(copy);
+        link.append(copy);
 
         if (entry.price) {
-            const action = document.createElement("a");
-            action.className = "services-result__price content-link";
-            action.href = entry.href;
-            action.textContent = entry.price;
-            action.setAttribute("aria-label", entry.name + " — " + entry.price + ". Открыть в прайсе");
-            item.append(action);
+            const price = document.createElement("span");
+            price.className = "services-result__price";
+            const amount = document.createElement("strong");
+            amount.textContent = entry.price;
+            const label = document.createElement("small");
+            label.textContent = "В прайсе";
+            price.append(amount, label);
+            link.append(price);
         } else {
-            const serviceId = entry.id.replace("service-", "");
-            const route = window.clinicServiceRoutes[serviceId];
-            const link = document.createElement("a");
-            link.href = route.page + "?service=" + serviceId;
-            link.className = "content-link";
-            link.textContent = "Об услуге";
-            link.setAttribute("aria-label", "Подробнее: " + entry.name);
-            item.append(link);
+            const arrow = document.createElement("span");
+            arrow.className = "services-chevron";
+            arrow.setAttribute("aria-hidden", "true");
+            link.append(arrow);
         }
+        item.append(link);
         return item;
     }
 
@@ -301,7 +292,6 @@ if (servicesCatalogue) {
         let query = normalizePriceText(input.value);
         query = query.replace(/восьм[её]рк[а-я]*/g, "зуба мудрости")
             .replace(/нет зуба|отсутствует зуб/g, "имплантация")
-            .replace(/синус лифтинг/g, "синуслифтинг")
             .replace(/airflow|эир флоу|эйр флоу/g, "air flow");
         const terms = searchTerms(query).map((alternatives) => alternatives.map((word) =>
             word.replace(/^уздеч[а-я]*$/, "уздеч")
@@ -314,7 +304,7 @@ if (servicesCatalogue) {
             if (audience === 'child' && !forChild) return false;
             if (audience === 'adult' && (entry.direction === 'children' || /детск|молочн/i.test(entry.name))) return false;
             if (scope.value && !entry.directions.includes(scope.value)) return false;
-            const context = normalizePriceText(entry.name + " " + directionFor(entry.direction).title);
+            const context = normalizePriceText(entry.name + " " + (entry.alias || "") + " " + directionFor(entry.direction).title);
             return rowMatches(terms, context);
         }).sort((first, second) => {
             const exactFirst = normalizePriceText(first.name) === query;

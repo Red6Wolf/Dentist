@@ -7,7 +7,7 @@ if (navigation) {
     const prefix = inPages ? "" : "pages/";
     const home = inPages ? "../index.html" : "index.html";
     const directions = [
-        ["Лечение зубов", "Кариес, восстановление, каналы", "services.html#therapy"],
+        ["Лечение зубов", "Кариес, восстановление, каналы", "restoration.html"],
         ["Детская стоматология", "Приём и лечение молочных зубов", "children-dentistry.html"],
         ["Гигиена и профилактика", "Чистка, защита эмали", "dental-hygiene.html"],
         ["Исправление прикуса", "Брекеты и ортодонтический приём", "orthodontics.html"],

@@ -92,6 +92,12 @@ def legacy_page(page):
 </html>
 '''
 
+def price_alias(row):
+    if "source_name" not in row:
+        return ""
+    return f' data-price-alias="{escape(row["source_name"], quote=True)}"'
+
+
 def table(group):
     lines = [f'<table class="price-table full-price-table" aria-label="{escape(group["label"])}">']
     lines.append(f"    {COLUMNS}")
@@ -102,7 +108,7 @@ def table(group):
             lines.append(f'        <tr data-price-subgroup><th scope="rowgroup" colspan="2">{title}</th></tr>')
         for row in section["rows"]:
             lines.extend([
-                f'        <tr id="{row["id"]}" data-price-row data-directions="{row_directions(group, row)}">',
+                f'        <tr id="{row["id"]}" data-price-row data-directions="{row_directions(group, row)}"{price_alias(row)}>',
                 f'            <td>{escape(row["name"])}</td>',
                 f'            <td>{escape(row["price"])}</td>',
                 "        </tr>",
@@ -185,7 +191,7 @@ def procedure_index(groups):
                     direction = "aesthetics"
                 related_ids = row_directions(group, row)
                 lines.extend([
-                    f'<a href="prices.html?direction={direction}#{row["id"]}" data-direction="{direction}" data-directions="{related_ids}" data-procedure-id="{row["id"]}">',
+                    f'<a href="prices.html?direction={direction}#{row["id"]}" data-direction="{direction}" data-directions="{related_ids}" data-procedure-id="{row["id"]}"{price_alias(row)}>',
                     f'  <span>{escape(row["name"])}</span>',
                     f'  <b>{escape(row["price"])}</b>',
                     '</a>',
