@@ -1,4 +1,4 @@
-/* Прямая текстовая панель с небольшим нижним скруглением и фоновым апельсином. */
+/* Компактная панель поверх фотографии; внешние поля совпадают с сеткой страницы. */
 .hero.hero--family {
     padding: 94px var(--home-gutter) 18px;
     font-family: 'Manrope', var(--sans);
@@ -11,13 +11,14 @@
     align-items: start;
     isolation: isolate;
     min-height: clamp(540px, 45vw, 650px);
-    padding-bottom: 32px;
+    padding: 24px 24px 64px;
     border-radius: 20px;
     overflow: hidden;
     background: var(--cream);
 }
 .hero--family .family-hero-image {
     position: absolute;
+    grid-area: auto;
     inset: 0;
     z-index: 0;
     display: block;
@@ -33,7 +34,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: left top;
+    object-position: left center;
     border-radius: 0;
 }
 .hero--family[data-audience="child"] .family-hero-image img {
@@ -45,11 +46,11 @@
     align-self: start;
     z-index: 1;
     display: block;
-    width: 48%;
-    max-width: 700px;
+    width: 46%;
+    max-width: 620px;
     margin: 0;
-    padding: 28px clamp(20px, 2.4vw, 36px) 24px clamp(24px, 3.2vw, 46px);
-    border-radius: 0 0 0 32px;
+    padding: 28px clamp(24px, 2.3vw, 36px) 24px;
+    border-radius: 64px 24px 24px 48px;
     background: var(--cream);
     box-sizing: border-box;
     isolation: isolate;
@@ -60,18 +61,8 @@
     z-index: -1;
     inset: 0;
     border-radius: inherit;
-    background: url('../assets/icons/citrus-signature.svg') right -94px bottom -116px / 420px 420px no-repeat;
-    opacity: .04;
-    pointer-events: none;
-}
-.hero--family .hero-family-copy::after {
-    content: '';
-    position: absolute;
-    left: -30px;
-    top: 0;
-    width: 30px;
-    height: 30px;
-    background: radial-gradient(circle at 0 100%, transparent 30px, var(--cream) 30.5px);
+    background: url('../assets/icons/citrus-signature.svg') right -80px bottom -84px / 360px 360px no-repeat;
+    opacity: .035;
     pointer-events: none;
 }
 .hero--family .audience-switch {
@@ -100,7 +91,7 @@
 .hero--family .hero-family-copy h1 {
     margin: 0 0 16px;
     color: var(--ink);
-    font: 650 clamp(34px, 3.9vw, 58px)/1.08 var(--display);
+    font: 650 clamp(34px, 3.5vw, 50px)/1.1 var(--display);
     letter-spacing: -.025em;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -139,7 +130,7 @@
     color: white;
     background: var(--orange-action);
     border-radius: 14px;
-    font: 600 15px/1.5 'Manrope', var(--sans);
+    font: 600 16px/1.5 'Manrope', var(--sans);
     text-decoration: none;
     transition: background-color 160ms ease, transform 160ms var(--ease-out);
 }
@@ -209,7 +200,7 @@
     .hero--family .hero-family-copy .hero-description {
         max-width: 52ch;
         min-height: 3.2em;
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .hero--family .hero-consultation {
@@ -231,7 +222,7 @@
         align-content: start;
         min-width: 0;
         width: 100%;
-        min-height: 66px;
+        min-height: 72px;
         color: var(--muted);
         font: 500 14px/1.5 var(--sans);
         text-decoration: none;
@@ -239,7 +230,6 @@
 
     .hero--family .hero-address-link {
         padding-left: 20px;
-        border-left: 1px solid var(--line);
     }
 
     .hero-visit-separator {
@@ -260,11 +250,6 @@
         text-underline-offset: 3px;
     }
 }
-@media (min-width: 1600px) {
-    .hero--family .hero-family-copy {
-        width: 46%;
-    }
-}
 @media (min-width: 651px) {
     .hero.hero--family .nav {
         padding-inline: var(--home-gutter);
@@ -281,10 +266,12 @@
     }
     .hero--family .family-hero-grid {
         min-height: 530px;
+        padding: 16px 16px 40px;
     }
     .hero--family .hero-family-copy {
         width: 51%;
         padding: 24px;
+        border-radius: 40px 20px 20px 32px;
     }
     .hero--family .hero-family-copy .hero-description {
         font-size: 15px;
@@ -329,9 +316,6 @@
     .hero--family .hero-family-copy::before {
         background-position: right -96px bottom -78px;
         background-size: 320px 320px;
-    }
-    .hero--family .hero-family-copy::after {
-        display: none;
     }
     .hero--family .audience-switch button {
         padding-inline: 24px;
