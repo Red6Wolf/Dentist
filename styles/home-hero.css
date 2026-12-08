@@ -49,9 +49,9 @@
     width: 46%;
     max-width: 620px;
     margin: 0;
-    padding: 28px clamp(24px, 2.3vw, 36px) 24px;
-    border-radius: 64px 24px 24px 48px;
-    background: var(--cream);
+    padding: 28px clamp(24px, 2.3vw, 36px) 28px clamp(56px, 4.5vw, 68px);
+    border-radius: 0;
+    background: transparent;
     box-sizing: border-box;
     isolation: isolate;
 }
@@ -60,9 +60,18 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    border-radius: inherit;
     background: url('../assets/icons/citrus-signature.svg') right -80px bottom -84px / 360px 360px no-repeat;
+    mask: url('../assets/icons/hero-panel-mask.svg') center / 100% 100% no-repeat;
     opacity: .035;
+    pointer-events: none;
+}
+.hero--family .hero-family-copy::after {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background: var(--cream);
+    mask: url('../assets/icons/hero-panel-mask.svg') center / 100% 100% no-repeat;
     pointer-events: none;
 }
 .hero--family .audience-switch {
@@ -270,10 +279,14 @@
     }
     .hero--family .hero-family-copy {
         width: 51%;
-        padding: 24px;
-        border-radius: 40px 20px 20px 32px;
+        padding: 24px 24px 24px 44px;
     }
     .hero--family .hero-family-copy .hero-description {
+        font-size: 15px;
+    }
+    .hero--family .hero-consultation {
+        gap: 12px;
+        padding-inline: 16px;
         font-size: 15px;
     }
     .hero--family .audience-switch button {
@@ -312,10 +325,15 @@
         max-width: none;
         padding: 0;
         border-radius: 0;
+        background: var(--cream);
     }
     .hero--family .hero-family-copy::before {
         background-position: right -96px bottom -78px;
         background-size: 320px 320px;
+        mask: none;
+    }
+    .hero--family .hero-family-copy::after {
+        display: none;
     }
     .hero--family .audience-switch button {
         padding-inline: 24px;
