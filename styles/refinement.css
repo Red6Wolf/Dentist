@@ -1256,6 +1256,60 @@ body {
     margin-top: 24px;
 }
 
+/* На широком экране фото и контакты занимают две полноценные колонки. */
+@media (min-width: 1040px) {
+    .contact-section {
+        padding-block: clamp(56px, 5vw, 80px);
+    }
+
+    .contact-section .contact-layout {
+        grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+        align-items: stretch;
+    }
+
+    .contact-section .contact-primary {
+        align-self: center;
+        padding-block: 20px;
+    }
+
+    .contact-section .contact-entrance {
+        min-height: clamp(380px, 35vw, 560px);
+        aspect-ratio: auto;
+    }
+
+    .contact-section .contact-entrance img {
+        position: absolute;
+        inset: 0;
+        object-position: 35% center;
+    }
+
+    .contact-section .contact-actions {
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .contact-section .contact-phone {
+        flex: 1 1 232px;
+    }
+
+    .contact-section .contact-phone .locbutton {
+        white-space: nowrap;
+    }
+
+    .contact-section .contact-actions :is(.locbutton, .all-link, .contact-copy) {
+        min-height: 52px;
+    }
+
+    .contact-section .contact-copy {
+        flex-basis: 52px;
+    }
+
+    .contact-section .contact-email {
+        margin-top: 24px;
+    }
+}
+
 .profile-specialty + .profile-specialty {
     margin-top: var(--space-5);
 }

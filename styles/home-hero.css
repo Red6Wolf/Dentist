@@ -116,10 +116,14 @@
     font: 400 16px/1.6 'Manrope', var(--sans);
 }
 .hero--family .hero-primary-actions {
-    display: grid;
-    justify-items: start;
-    gap: 4px;
     margin-top: 18px;
+}
+.hero-visit-meta {
+    margin-top: 4px;
+}
+
+.hero-visit-meta > a {
+    vertical-align: top;
 }
 .hero--family .hero-consultation {
     display: inline-flex;
@@ -200,6 +204,61 @@
 }
 .hero--family .hero-consultation:active {
     transform: scale(.98);
+}
+@media (min-width: 1101px) {
+    .hero--family .hero-family-copy .hero-description {
+        max-width: 52ch;
+        min-height: 3.2em;
+        font-size: 17px;
+    }
+
+    .hero--family .hero-consultation {
+        width: 100%;
+    }
+
+    .hero--family .hero-visit-meta {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+        align-items: start;
+        gap: 20px;
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+    }
+
+    .hero--family .hero-visit-meta > a {
+        display: grid;
+        align-content: start;
+        min-width: 0;
+        width: 100%;
+        min-height: 66px;
+        color: var(--muted);
+        font: 500 14px/1.5 var(--sans);
+        text-decoration: none;
+    }
+
+    .hero--family .hero-address-link {
+        padding-left: 20px;
+        border-left: 1px solid var(--line);
+    }
+
+    .hero-visit-separator {
+        display: none;
+    }
+
+    .hero-cost-link strong,
+    .hero-route-label {
+        display: block;
+        margin-top: 4px;
+        color: var(--orange-action);
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .hero-cost-link strong {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
 }
 @media (min-width: 1600px) {
     .hero--family .hero-family-copy {

@@ -242,7 +242,7 @@ def main():
         for entry in data["preview"]
     )
     hero_visit_labels = "\n".join(
-        f'<span data-hero-visit="{audience}"{hidden}>{label} — <strong>{escape(rows[key]["price"])}</strong></span>'
+        f'<span data-hero-visit="{audience}"{hidden}>{label} <span class="hero-visit-separator" aria-hidden="true">—</span> <strong>{escape(rows[key]["price"])}</strong></span>'
         for audience, hidden, label, key in (
             ("adult", "", "Первичный приём терапевта", "p01-01"),
             ("child", " hidden", "Первичный приём детского стоматолога", "p01-03"),
