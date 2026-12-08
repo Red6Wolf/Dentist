@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="../styles/refinement.css?v=compact-location" />
     <link rel="stylesheet" href="../styles/price-transitions.css" />
     <link rel="stylesheet" href="../styles/care.css?v=first-visit-link" />
-    <link rel="stylesheet" href="../styles/services.css?v=photo-catalogue" />
+    <link rel="stylesheet" href="../styles/services.css?v=services-1edd1d2" />
     <link rel="stylesheet" href="../styles/patient-experience.css" />
     <link rel="stylesheet" href="../styles/experience-polish.css" />
     <!-- metadata:start -->
@@ -85,9 +85,6 @@
             </div>
             <button type="button" class="price-reset" data-service-clear hidden>Очистить поиск</button>
           </form>
-          <aside class="services-assistance" aria-label="Помощь с выбором услуги">
-            <p>Не знаете, какую услугу выбрать? <a class="content-link" href="tel:+74991853333">Спросите администратора</a>.</p>
-          </aside>
           <p class="services-status" data-service-status role="status" aria-live="polite"></p>
           <div class="services-browser">
             <div class="services-content" data-service-content>
@@ -1282,6 +1279,16 @@
             <!-- prices:procedures:end -->
           </template>
         </section>
+        <section class="panel subpage-section services-assistance">
+          <div>
+            <h2>Не знаете, какое направление выбрать?</h2>
+            <p>Расскажите администратору, что вас беспокоит. Он поможет подобрать специалиста.</p>
+          </div>
+          <div class="care-actions">
+            <a class="locbutton" href="tel:+74991853333">Позвонить администратору</a>
+            <a class="content-link" href="first-visit.html">Подготовиться к первому визиту</a>
+          </div>
+        </section>
       </main>
       <footer class="panel footer">
         <div class="foot-cols">
@@ -1349,7 +1356,7 @@
     </div>
     <script src="../scripts/catalogue.js?v=services-navigator" defer></script>
     <script src="../scripts/service-routes.js" defer></script>
-    <script src="../scripts/services.js?v=photo-catalogue" defer></script>
+    <script src="../scripts/services.js?v=services-1edd1d2" defer></script>
     <script src="../scripts/navigation.js?v=patient-care" defer></script>
     <script src="../scripts/interactions.js" defer></script>
   </body>

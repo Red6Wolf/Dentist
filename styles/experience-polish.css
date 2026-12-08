@@ -200,7 +200,7 @@ details {
 
 /* Два ясных входа в каталог, без потери поиска и прямых ссылок. */
 .catalogue-audience {
-    margin-top: 18px;
+    margin-top: 24px;
 }
 .services-child-guide {
     padding: 28px;
@@ -243,6 +243,17 @@ details {
     }
 }
 @media (max-width: 700px) {
+    .services-card__heading {
+        grid-template-columns: minmax(0, 1fr) 108px;
+        gap: 12px;
+    }
+    .services-card__heading h2 {
+        grid-column: 1 / -1;
+    }
+    .services-card__image {
+        grid-row: 2;
+        width: 108px;
+    }
     .services-child-guide {
         padding: 24px;
     }

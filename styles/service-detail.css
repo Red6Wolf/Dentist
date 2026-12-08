@@ -13,6 +13,32 @@
     letter-spacing: -.03em;
 }
 
+.service-intro__heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 31%);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+}
+
+.service-intro .service-art {
+    margin: 0;
+    min-width: 0;
+}
+
+.service-intro__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+.service-art figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 .service-intro .subpage-lead {
     max-width: 60ch;
     margin: 0;
@@ -113,48 +139,6 @@
     line-height: 1.65;
 }
 
-/* Иллюстрация сопровождает пояснение к услуге. */
-.service-page #service-about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(220px, 30%, 340px);
-    grid-template-rows: auto auto 1fr;
-    column-gap: clamp(24px, 5vw, 72px);
-    align-items: start;
-}
-.service-page #service-about > :not(.service-art) {
-    grid-column: 1;
-}
-.service-page #service-about > .service-art {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    margin: 0;
-}
-.service-art img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-}
-.service-art figcaption {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.5;
-}
-@media (max-width: 760px) {
-    .service-page #service-about {
-        display: block;
-    }
-    .service-page #service-about > .service-art {
-        width: min(100%, 360px);
-        margin: 24px auto 0;
-    }
-    .service-art img {
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-    }
-}
-
 .service-questions {
     padding-left: 22px;
     line-height: 1.65;
@@ -164,12 +148,25 @@
     margin-top: 8px;
 }
 
+.service-page #service-steps {
+    background: var(--ink);
+    color: var(--cream);
+}
+
+.service-page #service-steps p {
+    color: #efdfd0;
+}
+
+.service-page #service-steps li {
+    border-color: #8e7867;
+}
+
 .service-steps {
     list-style: none;
     padding: 0;
     margin: 24px 0 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
 }
 
@@ -213,7 +210,27 @@
     min-height: 44px;
 }
 
+@media (min-width: 701px) and (max-width: 900px) {
+    .service-intro__heading {
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 24px;
+    }
+}
+
 @media (max-width: 700px) {
+    .service-intro__heading {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .service-intro .service-art {
+        width: min(100%, 150px);
+    }
+
+    .service-art figcaption {
+        font-size: 12px;
+    }
+
     .service-intro h1 {
         overflow-wrap: anywhere;
     }
