@@ -405,27 +405,6 @@
     scroll-snap-align: start;
 }
 
-.home-pain-note {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0 20px;
-    padding: 8px var(--home-gutter);
-    background: var(--sand);
-}
-.home-pain-note h2 {
-    margin: 0;
-    font: 650 clamp(20px, 2.4vw, 28px)/1.2 var(--display);
-    color: var(--ink);
-}
-.home-pain-note a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--orange-action);
-}
-
 /* Отзывы и врачи стоят на той же сетке, что услуги и прайс. */
 .home-main .reviews-top {
     align-items: baseline;
